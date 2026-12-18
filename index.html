@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0b0f17" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>Home Dumbbell Guide — Zero-Gap Beginner Plan</title>
+<style>
+  :root {
+    --bg: #0b0f17;
+    --panel: #131a27;
+    --panel-2: #192234;
+    --border: #273248;
+    --text: #eef2ff;
+    --muted: #9aa7bd;
+    --push: #ff6b6b;
+    --pull: #38bdf8;
+    --legs: #34d399;
+    --accent: #a78bfa;
+    --warn: #fbbf24;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+    overflow: hidden;
+  }
+  .app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 18px;
+    padding-top: max(10px, env(safe-area-inset-top));
+    background: rgba(19, 26, 39, 0.96);
+    border-bottom: 1px solid var(--border);
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .brand {
+    font-weight: 700;
+    font-size: 0.94rem;
+    letter-spacing: 0.01em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
+  .brand span.dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--push), var(--pull));
+    display: inline-block; flex-shrink: 0;
+  }
+  .jump-select {
+    background: var(--panel-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 0.82rem;
+    max-width: 210px;
+    min-width: 0;
+    flex: 1;
+    display: none;
+  }
+  .nav-bar {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding: 8px 16px;
+    background: #0f1522;
+    border-bottom: 1px solid #1b2436;
+    flex-shrink: 0;
+  }
+  .nav-bar::-webkit-scrollbar { display: none; }
+  .pill {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: all 0.15s;
+  }
+  .pill:hover { border-color: #4b5d7e; color: var(--text); }
+  .pill.active { background: var(--panel-2); color: var(--text); border-color: var(--accent); }
+  .counter {
+    font-size: 0.84rem;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    font-weight: 600;
+  }
+  .progress-track { height: 3px; background: #172030; flex-shrink: 0; }
+  .progress-bar { height: 100%; background: linear-gradient(90deg, var(--push), var(--pull), var(--legs)); transition: width 0.22s ease; width: 0%; }
+
+  main {
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 28px;
+  }
+  .slide { display: none; width: 100%; max-width: 1120px; animation: fadeIn 0.18s ease; }
+  .slide.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 11px; border-radius: 999px;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; margin-bottom: 10px;
+  }
+  .badge.push { background: rgba(255,107,107,0.14); color: var(--push); border: 1px solid rgba(255,107,107,0.35); }
+  .badge.pull { background: rgba(56,189,248,0.14); color: var(--pull); border: 1px solid rgba(56,189,248,0.35); }
+  .badge.legs { background: rgba(52,211,153,0.14); color: var(--legs); border: 1px solid rgba(52,211,153,0.35); }
+  .badge.info { background: rgba(167,139,250,0.14); color: var(--accent); border: 1px solid rgba(167,139,250,0.35); }
+
+  h1 { font-size: clamp(1.55rem, 3.2vw, 2.65rem); line-height: 1.15; margin-bottom: 10px; letter-spacing: -0.02em; }
+  h2 { font-size: clamp(1.35rem, 2.4vw, 2.05rem); line-height: 1.2; margin-bottom: 6px; letter-spacing: -0.02em; }
+  .subtitle { color: var(--muted); font-size: 0.98rem; margin-bottom: 18px; max-width: 760px; }
+
+  .grid-2 { display: grid; grid-template-columns: 1.05fr 1fr; gap: 20px; align-items: stretch; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; }
+  .card h3 { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 10px; }
+  .diagram-card {
+    background: linear-gradient(180deg, #111827 0%, #0e1420 100%);
+    border: 1px solid var(--border); border-radius: 14px; padding: 14px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+  }
+  .diagram-svg { width: 100%; height: auto; border-radius: 10px; background: #0a0f19; border: 1px solid #1d273b; display: block; }
+  .meta-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .meta-box { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; }
+  .meta-label { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+  .meta-val { font-size: 0.88rem; font-weight: 700; margin-top: 2px; }
+
+  ol.steps { padding-left: 20px; display: flex; flex-direction: column; gap: 9px; font-size: 0.94rem; margin-bottom: 14px; }
+  ol.steps li::marker { color: var(--accent); font-weight: 700; }
+  .cue-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .cue { background: var(--panel-2); border-radius: 10px; padding: 11px 13px; border-left: 3px solid var(--legs); font-size: 0.86rem; }
+  .cue.warn { border-left-color: var(--warn); }
+  .cue strong { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 3px; color: var(--legs); }
+  .cue.warn strong { color: var(--warn); }
+
+  .yt-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .yt-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 11px 15px; border-radius: 10px; background: #dc2626; color: #fff;
+    text-decoration: none; font-weight: 600; font-size: 0.88rem; flex: 1; min-width: 150px;
+    transition: background 0.12s;
+  }
+  .yt-btn:hover { background: #ef4444; }
+  .yt-btn.secondary { background: #26334a; color: var(--text); }
+  .yt-btn.secondary:hover { background: #334563; }
+
+  .day-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+  .day-list li {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    background: var(--panel-2); border: 1px solid var(--border);
+    padding: 11px 12px; border-radius: 10px; cursor: pointer; font-size: 0.9rem;
+    transition: border-color 0.15s;
+  }
+  .day-list li:hover, .day-list li:active { border-color: var(--accent); }
+  .day-list li span.m { color: var(--muted); font-size: 0.78rem; text-align: right; }
+
+  .glossary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .term { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+  .term h4 { font-size: 0.98rem; margin-bottom: 4px; color: #fff; }
+  .term p { font-size: 0.88rem; color: var(--muted); }
+
+  table.cheat { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 6px; }
+  table.cheat th, table.cheat td { text-align: left; padding: 8px 8px; border-bottom: 1px solid var(--border); }
+  table.cheat th { color: var(--muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  a.inline { color: var(--pull); text-decoration: none; }
+  a.inline:hover { text-decoration: underline; }
+
+  footer {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 16px;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+    background: rgba(19, 26, 39, 0.97);
+    border-top: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .nav-btn {
+    background: var(--panel-2); border: 1px solid var(--border); color: var(--text);
+    padding: 11px 18px; border-radius: 10px; font-size: 0.92rem; font-weight: 600;
+    cursor: pointer; min-width: 112px; text-align: center;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .nav-btn:hover:not(:disabled) { background: #24314a; border-color: #4f6387; }
+  .nav-btn:active:not(:disabled) { background: #2d3e5e; }
+  .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .hint { font-size: 0.78rem; color: var(--muted); text-align: center; }
+  .hint-mobile { display: none; }
+
+  @media (max-width: 860px) {
+    header { padding: 9px 12px; padding-top: max(9px, env(safe-area-inset-top)); }
+    .brand-title { display: none; }
+    .jump-select { display: block; }
+    main { align-items: flex-start; padding: 14px 14px 24px; }
+    .grid-2, .grid-3, .glossary-grid, .cue-grid { grid-template-columns: 1fr; gap: 12px; }
+    .card { padding: 14px 15px; }
+    .diagram-card { padding: 12px; gap: 10px; }
+    .subtitle { font-size: 0.92rem; margin-bottom: 14px; }
+    .meta-val { font-size: 0.82rem; }
+    .hint-desktop { display: none; }
+    .hint-mobile { display: inline; }
+    .nav-btn { flex: 1; padding: 12px 10px; min-width: 0; }
+    footer .hint { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand"><span class="dot"></span><span class="brand-title">Zero-Gap Home Dumbbell Guide</span></div>
+    <select id="jumpSelect" class="jump-select" aria-label="Jump to slide"></select>
+    <div class="counter" id="counter">1 / 14</div>
+  </header>
+  <nav class="nav-bar" id="navPills" aria-label="Sections"></nav>
+  <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+
+  <main id="slidesRoot">
+    <section class="slide active" data-group="Overview">
+      <span class="badge info">Beginner Visual Playbook</span>
+      <h1>The Zero-Gap Home Dumbbell Plan</h1>
+      <p class="subtitle">10 exercises (+1 optional core move). ~25 minutes per day. Covers every major muscle group with adjustable dumbbells + your rower. Tap any exercise to jump straight to its form guide.</p>
+      <div class="grid-3">
+        <div class="card">
+          <span class="badge push">Day 1 · Push</span>
+          <ul class="day-list">
+            <li onclick="goTo(2)"><strong>1. DB Press</strong><span class="m">Chest</span></li>
+            <li onclick="goTo(3)"><strong>2. DB Overhead Press</strong><span class="m">Front Delts</span></li>
+            <li onclick="goTo(4)"><strong>3. Lateral Raises</strong><span class="m">Side Delts</span></li>
+            <li onclick="goTo(5)"><strong>4. Overhead Tricep Ext.</strong><span class="m">Triceps</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="badge pull">Day 2 · Pull</span>
+          <ul class="day-list">
+            <li onclick="goTo(6)"><strong>5. Bent-Over DB Rows</strong><span class="m">Lats &amp; Back</span></li>
+            <li onclick="goTo(7)"><strong>6. Rear Delt Flyes</strong><span class="m">Rear Shoulders</span></li>
+            <li onclick="goTo(8)"><strong>7. DB Bicep / Hammer Curls</strong><span class="m">Biceps &amp; Arms</span></li>
+          </ul>
+          <p style="margin-top:12px; font-size:0.84rem; color:var(--muted);">No pull-up bar needed — rows + curls hit your entire back and arms.</p>
+        </div>
+        <div class="card">
+          <span class="badge legs">Day 3 · Legs &amp; Core</span>
+          <ul class="day-list">
+            <li onclick="goTo(9)"><strong>8. Bulgarian Split Squats</strong><span class="m">Quads &amp; Glutes</span></li>
+            <li onclick="goTo(10)"><strong>9. DB Romanian Deadlifts</strong><span class="m">Hamstrings</span></li>
+            <li onclick="goTo(11)"><strong>10. Single-Leg Calf Raises</strong><span class="m">Calves</span></li>
+            <li onclick="goTo(12)"><strong>11. Dead Bugs (Optional)</strong><span class="m">Abs / Core</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-group="Basics">
+      <span class="badge info">Before You Lift</span>
+      <h2>Gym Lingo in Plain English</h2>
+      <p class="subtitle">Everything you need to know before touching a dumbbell. Read this once and you're set.</p>
+      <div class="glossary-grid">
+        <div class="term">
+          <h4>Rep vs. Set ("3 × 8–12")</h4>
+          <p><strong>1 Rep</strong> = lifting and lowering the weight once. <strong>1 Set</strong> = doing 8 to 12 reps in a row without stopping. <strong>3 × 8–12</strong> means do a set, rest 90 seconds, and repeat 3 times.</p>
+        </div>
+        <div class="term">
+          <h4>"Close to Failure" (Why Muscles Grow)</h4>
+          <p>The last 2 reps of a set should feel genuinely hard and slow down even though you're pushing full speed. If you could easily do 10 more reps, the weight is too light.</p>
+        </div>
+        <div class="term">
+          <h4>Double Progression (How You Get Bigger)</h4>
+          <p>Pick a weight where you can do ~8 good reps. Each week try to add 1 rep. Once you hit <strong>3 sets of 12</strong> cleanly, bump the dumbbells up one notch and drop back to 8 reps.</p>
+        </div>
+        <div class="term">
+          <h4>Control the Lowering ("Eccentric")</h4>
+          <p>Lift smoothly (~1 second), then <strong>lower slowly (~2 seconds)</strong>. Don't let gravity drop the dumbbells — the slow lowering stretch is where half the muscle growth happens.</p>
+        </div>
+        <div class="term">
+          <h4>Warm-Up (2 Minutes)</h4>
+          <p>Before your first exercise of the day, do 1 easy set of 10 reps at ~50% weight to oil up your joints. No long stretching routines required.</p>
+        </div>
+        <div class="term">
+          <h4>How Many Days a Week?</h4>
+          <p>Just loop <strong>Push → Pull → Legs</strong>. Doing 3 days/week works; <strong>5–6 days/week</strong> (hitting each day twice a week) is the fast track. Keep rowing 2–3×/week after Push/Pull or on Sunday.</p>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="slide" data-group="Day 1 · Push">
+      <span class="badge push">Day 1 · Push · Exercise 1 of 11</span>
+      <h2>Dumbbell Press (Bench or Floor)</h2>
+      <p class="subtitle">Chest (Pecs) · Front Delts · Triceps</p>
+      <div class="grid-2">
+        <div class="diagram-card">
+          <svg class="diagram-svg" viewBox="0 0 580 300" xmlns="http://www.w3.org/2000/svg"><rect x="40" y="210" width="180" height="12" rx="4" fill="#334155"/><rect x="60" y="222" width="12" height="36" fill="#334155"/><rect x="190" y="222" width="12" height="36" fill="#334155"/><circle cx="80" cy="190" r="14" fill="#94a3b8"/><line x1="94" y1="196" x2="178" y2="196" stroke="#cbd5e1" stroke-width="14" stroke-linecap="round"/><ellipse cx="122" cy="192" rx="18" ry="8" fill="#ff6b6b" opacity="0.85"/><line x1="178" y1="196" x2="225" y2="205" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/><line x1="225" y1="205" x2="232" y2="254" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/><line x1="118" y1="196" x2="112" y2="220" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/><line x1="112" y1="220" x2="118" y2="174" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/><rect x="103" y="160" width="30" height="14" rx="4" fill="#38bdf8"/><text x="130" y="280" fill="#94a3b8" font-size="13" text-anchor="middle" font-weight="600">BOTTOM (STRETCH)</text><path d="M268 175 L302 175" stroke="#a78bfa" stroke-width="3" stroke-dasharray="5 4"/><polygon points="302,169 314,175 302,181" fill="#a78bfa"/><rect x="340" y="210" width="180" height="12" rx="4" fill="#334155"/><rect x="360" y="222" width="12" height="36" fill="#334155"/><rect x="490" y="222" width="12" height="36" fill="#334155"/><circle cx="380" cy="190" r="14" fill="#94a3b8"/><line x1="394" y1="196" x2="478" y2="196" stroke="#cbd5e1" stroke-width="14" stroke-linecap="round"/><ellipse cx="422" cy="192" rx="18" ry="8" fill="#ff6b6b" opacity="0.95"/><line x1="478" y1="196" x2="525" y2="205" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/><line x1="525" y1="205" x2="532" y2="254" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/><line x1="420" y1="192" x2="420" y2="112" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/><rect x="405" y="96" width="30" height="14" rx="4" fill="#38bdf8"/><path d="M452 162 L452 110" stroke="#ff6b6b" stroke-width="3"/><polygon points="446,112 452,100 458,112" fill="#ff6b6b"/><text x="435" y="280" fill="#94a3b8" font-size="13" text-anchor="middle" font-weight="600">TOP (PRESS UP)</text></svg>
+          <div class="meta-row">
+            <div class="meta-box"><div class="meta-label">Sets × Reps</div><div class="meta-val">3 × 8–12</div></div>
+            <div class="meta-box"><div class="meta-label">Rest</div><div class="meta-val">90–120s</div></div>
+            <div class="meta-box"><div class="meta-label">Start</div><div class="meta-val">10–15 kg/hand</div></div>
+          </div>
+          <div class="yt-row">
+            <a class="yt-btn " href="https://www.youtube.com/watch?v=pKZMNVbfUzQ" target="_blank" rel="noopener">▶ Watch Form Demo (YouTube)</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>How to do it</h3>
+          <ol class="steps"><li>Lie flat on your back on a weight bench (or on the floor with knees bent if you don't have a bench yet), holding a dumbbell in each hand.</li><li>Tuck your elbows slightly inward (~45° from your torso — arrow shape, NOT flared straight out like a T).</li><li>Press both dumbbells straight up over your chest until your arms are almost locked out.</li><li>Lower slowly for 2 seconds until your hands are beside your chest (or your triceps gently touch the floor), then press back up.</li></ol>
+          <div class="cue-grid">
+            <div class="cue"><strong>What it should feel like</strong>A strong stretch and squeeze across your chest muscles.</div>
+            <div class="cue warn"><strong>Avoid this mistake</strong>Flaring elbows straight out at 90° (strains shoulders) or bouncing elbows off the floor.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="slide" data-group="Day 1 · Push">
+      <span class="badge push">Day 1 · Push · Exercise 2 of 11</span>
+      <h2>Dumbbell Overhead Press</h2>
+      <p class="subtitle">Front Shoulders · Triceps</p>
+      <div class="grid-2">
+        <div class="diagram-card">
+          <svg class="diagram-svg" viewBox="0 0 580 300" xmlns="http://www.w3.org/2000/svg"><circle cx="145" cy="92" r="15" fill="#94a3b8"/><line x1="145" y1="112" x2="145" y2="195" stroke="#cbd5e1" stroke-width="18" stroke-linecap="round"/><circle cx="122" cy="118" r="9" fill="#ff6b6b"/><circle cx="168" cy="118" r="9" fill="#ff6b6b"/><line x1="122" y1="118" x2="96" y2="132" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/><line x1="96" y1="132" x2="96" y2="96" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/><line x1="168" y1="118" x2="194" y2="132" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/><line x1="194" y1="132" x2="194" y2="96" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/><rect x="80" y="84" width="32" height="12" rx="4" fill="#38bdf8"/><rect x="178" y="84" width="32" height="12" rx="4" fill="#38bdf8"/><rect x="108" y="200" width="74" height="10" rx="4" fill="#334155"/><line x1="132" y1="198" x2="124" y2="252" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/><line x1="158" y1="198" x2="166" y2="252" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/><text x="145" y="280" fill="#94a3b8" font-size="13" text-anchor="middle" font-weight="600">START (EAR HEIGHT)</text><path d="M268 150 L302 150" stroke="#a78bfa" stroke-width="3" stroke-dasharray="5 4"/><polygon points="302,144 314,150 302,156" fill="#a78bfa"/><circle cx="435" cy="92" r="15" fill="#94a3b8"/><line x1="435" y1="112" x2="435" y2="195" stroke="#cbd5e1" stroke-width="18" stroke-linecap="round"/><circle cx="412" cy="118" r="9" fill="#ff6b6b"/><circle cx="458" cy="118" r="9" fill="#ff6b6b"/><line x1="412" y1="118" x2="404" y2="48" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/><line x1="458" y1="118" x2="466" y2="48" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/><rect x="388" y="34" width="32" height="12" rx="4" fill="#38bdf8"/><rect x="450" y="34" width="32" height="12" rx="4" fill="#38bdf8"/><rect x="398" y="200" width="74" height="10" rx="4" fill="#334155"/><line x1="422" y1="198" x2="414" y2="252" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/><line x1="448" y1="198" x2="456" y2="252" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/><path d="M372 95 L372 48" stroke="#ff6b6b" stroke-width="3"/><polygon points="366,50 372,38 378,50" fill="#ff6b6b"/><text x="435" y="280" fill="#94a3b8" font-size="13" text-anchor="middle" font-weight="600">TOP (ARMS STRAIGHT)</text></svg>
+          <div class="meta-row">
+            <div class="meta-box"><div class="meta-label">Sets × Reps</div><div class="meta-val">3 × 8–12</div></div>
+            <div class="meta-box"><div class="meta-label">Rest</div><div class="meta-val">90s</div></div>
+            <div class="meta-box"><div class="meta-label">Start</div><div class="meta-val">8–12 kg/hand</div></div>
+          </div>
+          <div class="yt-row">
+            <a class="yt-btn " href="https://www.youtube.com/watch?v=C0We_bEyxlM" target="_blank" rel="noopener">▶ Watch Form Demo (YouTube)</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>How to do it</h3>
+          <ol class="steps"><li>Sit upright on a sturdy chair/bench (or stand with abs tight), holding dumbbells at ear height with palms facing forward.</li><li>Angle your elbows slightly forward (~30°) — not pinned straight out to the sides.</li><li>Press both dumbbells overhead until your arms are straight and biceps are near your ears.</li><li>Lower slowly back to ear/chin height and repeat.</li></ol>
+          <div class="cue-grid">
+            <div class="cue"><strong>What it should feel like</strong>Front of your shoulders burning and working hard to push straight up.</div>
+            <div class="cue warn"><strong>Avoid this mistake</strong>Arching your lower back heavily to turn it into an incline chest press. Squeeze your abs and glutes to stay upright.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="slide" data-group="Day 1 · Push">
+      <span class="badge push">Day 1 · Push · Exercise 3 of 11</span>
+      <h2>Dumbbell Lateral Raises</h2>
+      <p class="subtitle">Side Shoulders (Gives the 'Broad' Look)</p>
+      <div class="grid-2">
+        <div class="diagram-card">
+          <svg class="diagram-svg" viewBox="0 0 580 300" xmlns="http://www.w3.org/2000/svg"><circle cx="145" cy="70" r="15" fill="#94a3b8"/><line x1="145" y1="90" x2="145" y2="175" stroke="#cbd5e1" stroke-width="18" stroke-linecap="round"/><circle cx="122" cy="96" r="8" fill="#ff6b6b"/><circle cx="168" cy="96" r="8" fill="#ff6b6b"/><line x1="122" y1="96" x2="112" y2="168" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/><line x1="168" y1="96" x2="178" y2="168" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/><rect x="100" y="168" width="22" height="12" rx="4" fill="#38bdf8"/><rect x="168" y="168" width="22" height="12" rx="4" fill="#38bdf8"/><line x1="136" y1="175" x2="132" y2="252" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/><line x1="154" y1="175" x2="158" y2="252" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/><text x="145" y="280" fill="#94a3b8" font-size="13" text-anchor="middle" font-weight="600">START (AT SIDES)</text><path d="M268 150 L302 150" stroke="#a78bfa" stroke-width="3" stroke-dasharray="5 4"/><polygon points="302,144 314,150 302,156" fill="#a78bfa"/><circle cx="435" cy="70" r="15" fill="#94a3b8"/><line x1="435" y1="90" x2="435" y2="175" stroke="#cbd5e1" stroke-width="18" stroke-linecap="round"/><circle cx="412" cy="96" r="10" fill="#ff6b6b"/><circle cx="458" cy="96" r="10" fill="#ff6b6b"/><line x1="412" y1="96" x2="342" y2="96" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/><line x1="458" y1="96" x2="528" y2="96" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/><rect x="328" y="86" width="14" height="22" rx="4" fill="#38bdf8"/><rect x="528" y="86" width="14" height="22" rx="4" fill="#38bdf8"/><line x1="426" y1="175" x2="422" y2="252" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/><line x1="444" y1="175" x2="448" y2="252" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/><path d="M362 150 Q338 135 338 114" fill="none" stroke="#ff6b6b" stroke-width="3"/><polygon points="333,116 338,104 344,116" fill="#ff6b6b"/><path d="M508 150 Q532 135 532 114" fill="none" stroke="#ff6b6b" stroke-width="3"/><polygon points="526,116 532,104 538,116" fill="#ff6b6b"/><text x="435" y="280" fill="#94a3b8" font-size="13" text-anchor="middle" font-weight="600">TOP (SHOULDER HEIGHT)</text></svg>
+          <div class="meta-row">
+            <div class="meta-box"><div class="meta-label">Sets × Reps</div><div class="meta-val">3 × 12–15</div></div>
+            <div class="meta-box"><div class="meta-label">Rest</div><div class="meta-val">60s</div></div>
+            <div class="meta-box"><div class="meta-label">Start</div><div class="meta-val">5–8 kg/hand</div></div>
+          </div>
+          <div class="yt-row">
+            <a class="yt-btn " href="https://www.youtube.com/watch?v=XPPfnSEATJA" target="_blank" rel="noopener">▶ Watch Form Demo (YouTube)</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>How to do it</h3>
+          <ol class="steps"><li>Stand tall holding light dumbbells at your sides with a tiny bend in your elbows.</li><li>Raise both arms out to the sides (slightly angled forward ~15°) until your arms are parallel with the floor (shoulder height).</li><li>Think 'push the dumbbells away toward the walls' rather than shrugging your shoulders up.</li><li>Lower slowly back to your hips without letting the weights swing.</li></ol>
+          <div class="cue-grid">
+            <div class="cue"><strong>What it should feel like</strong>An intense burn right on the outside cap of your shoulders.</div>
+            <div class="cue warn"><strong>Avoid this mistake</strong>Going too heavy and swinging your torso/hips to heave the weights up. Light weights with strict form grow way bigger shoulders.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="slide" data-group="Day 1 · Push">
+      <span class="badge push">Day 1 · Push · Exercise 4 of 11</span>
+      <h2>Overhead Dumbbell Tricep Extension</h2>
+      <p class="subtitle">Triceps (Back of Upper Arm — 2/3 of Arm Size)</p>
+      <div class="grid-2">
+        <div class="diagram-card">
+          <svg class="diagram-svg" viewBox="0 0 580 300" xmlns="http://www.w3.org/2000/svg"><circle cx="150" cy="96" r="15" fill="#94a3b8"/><line x1="150" y1="116" x2="150" y2="195" stroke="#cbd5e1" stroke-width="16" stroke-linecap="round"/><line x1="150" y1="195" x2="146" y2="254" stroke="#94a3b8" stroke-width="11" stroke-linecap="round"/><line x1="146" y1="118" x2="136" y2="68" stroke="#e2e8f0" stroke-width="9" stroke-linecap="round"/><line x1="144" y1="112" x2="137" y2="75" stroke="#ff6b6b" stroke-width="5" stroke-linecap="round"/><line x1="136" y1="68" x2="112" y2="110" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/><rect x="102" y="108" width="20" height="30" rx="5" fill="#38bdf8"/><text x="145" y="280" fill="#94a3b8" font-size="13" text-anchor="middle" font-weight="600">BOTTOM (BEHIND HEAD)</text><path d="M268 150 L302 150" stroke="#a78bfa" stroke-width="3" stroke-dasharray="5 4"/><polygon points="302,144 314,150 302,156" fill="#a78bfa"/><circle cx="435" cy="96" r="15" fill="#94a3b8"/><line x1="435" y1="116" x2="435" y2="195" stroke="#cbd5e1" stroke-width="16" stroke-linecap="round"/><line x1="435" y1="195" x2="431" y2="254" stroke="#94a3b8" stroke-width="11" stroke-linecap="round"/><line x1="431" y1="118" x2="424" y2="34" stroke="#e2e8f0" stroke-width="9" stroke-linecap="round"/><line x1="429" y1="112" x2="425" y2="72" stroke="#ff6b6b" stroke-width="5" stroke-linecap="round"/><rect x="414" y="12" width="20" height="26" rx="5" fill="#38bdf8"/><path d="M396 94 Q392 56 408 38" fill="none" stroke="#ff6b6b" stroke-width="3"/><polygon points="402,35 415,32 411,44" fill="#ff6b6b"/><text x="435" y="280" fill="#94a3b8" font-size="13" text-anchor="middle" font-weight="600">TOP (LOCKED OUT)</text></svg>
+          <div class="meta-row">
+            <div class="meta-box"><div class="meta-label">Sets × Reps</div><div class="meta-val">3 × 10–15</div></div>
+            <div class="meta-box"><div class="meta-label">Rest</div><div class="meta-val">60s</div></div>
+            <div class="meta-box"><div class="meta-label">Start</div><div class="meta-val">10–15 kg (1 DB)</div></div>
+          </div>
+          <div class="yt-row">
+            <a class="yt-btn " href="https://www.youtube.com/watch?v=-Vyt2QdsR7E" target="_blank" rel="noopener">▶ Watch Form Demo (YouTube)</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>How to do it</h3>
+          <ol class="steps"><li>Stand or sit upright holding ONE dumbbell vertically with both hands cupped under the top plate.</li><li>Press it straight overhead, keeping your upper arms tucked close to your head and elbows pointing up.</li><li>Bend ONLY at the elbows to lower the dumbbell behind your head until you feel a deep stretch down the back of your arms.</li><li>Extend your elbows to press the dumbbell smoothly back up overhead.</li></ol>
+          <div class="cue-grid">
+            <div class="cue"><strong>What it should feel like</strong>Deep stretch and burn along the entire back of your upper arms.</div>
+            <div class="cue warn"><strong>Avoid this mistake</strong>Letting your elbows flare way out wide or moving your upper arms back and forth. Keep elbows glued in place like hinges.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="slide" data-group="Day 2 · Pull">
+      <span class="badge pull">Day 2 · Pull · Exercise 5 of 11</span>
+      <h2>Bent-Over Dumbbell Rows</h2>
+      <p class="subtitle">Lats · Mid-Back · Traps · Biceps</p>
+      <div class="grid-2">
+        <div class="diagram-card">
+          <svg class="diagram-svg" viewBox="0 0 580 300" xmlns="http://www.w3.org/2000/svg"><circle cx="195" cy="96" r="15" fill="#94a3b8"/><line x1="184" y1="108" x2="112" y2="154" stroke="#cbd5e1" stroke-width="16" stroke-linecap="round"/><line x1="176" y1="112" x2="128" y2="142" stroke="#38bdf8" stroke-width="8" stroke-linecap="round" opacity="0.85"/><line x1="112" y1="154" x2="132" y2="206" stroke="#94a3b8" stroke-width="11" stroke-linecap="round"/><line x1="132" y1="206" x2="122" y2="254" stroke="#94a3b8" stroke-width="11" stroke-linecap="round"/><line x1="172" y1="116" x2="172" y2="196" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/><rect x="158" y="196" width="28" height="14" rx="4" fill="#38bdf8"/><text x="150" y="280" fill="#94a3b8" font-size="13" text-anchor="middle" font-weight="600">START (ARMS HANGING)</text><path d="M268 150 L302 150" stroke="#a78bfa" stroke-width="3" stroke-dasharray="5 4"/><polygon points="302,144 314,150 302,156" fill="#a78bfa"/><circle cx="485" cy="96" r="15" fill="#94a3b8"/><line x1="474" y1="108" x2="402" y2="154" stroke="#cbd5e1" stroke-width="16" stroke-linecap="round"/><line x1="466" y1="112" x2="418" y2="142" stroke="#38bdf8" stroke-width="9" stroke-linecap="round"/><line x1="402" y1="154" x2="422" y2="206" stroke="#94a3b8" stroke-width="11" stroke-linecap="round"/><line x1="422" y1="206" x2="412" y2="254" stroke="#94a3b8" stroke-width="11" stroke-linecap="round"/><line x1="462" y1="116" x2="422" y2="112" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/><line x1="422" y1="112" x2="438" y2="148" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/><rect x="426" y="146" width="28" height="14" rx="4" fill="#38bdf8"/><path d="M482 192 L456 154" stroke="#38bdf8" stroke-width="3"/><polygon points="452,159 450,146 462,152" fill="#38bdf8"/><text x="440" y="280" fill="#94a3b8" font-size="13" text-anchor="middle" font-weight="600">TOP (PULL TO HIPS)</text></svg>
+          <div class="meta-row">
+            <div class="meta-box"><div class="meta-label">Sets × Reps</div><div class="meta-val">3 × 8–12</div></div>
+            <div class="meta-box"><div class="meta-label">Rest</div><div class="meta-val">90–120s</div></div>
+            <div class="meta-box"><div class="meta-label">Start</div><div class="meta-val">12–18 kg/hand</div></div>
+          </div>
+          <div class="yt-row">
+            <a class="yt-btn " href="https://www.youtube.com/watch?v=6TSP1TRMUzs" target="_blank" rel="noopener">▶ Watch 2-Arm Row Demo</a><a class="yt-btn secondary" href="https://www.youtube.com/watch?v=pYcpY20QaE8" target="_blank" rel="noopener">▶ 1-Arm Row Alt</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>How to do it</h3>
+          <ol class="steps"><li>Hold dumbbells at your sides, push your hips back, and hinge your torso forward ~45° with a flat back (soft bend in knees).</li><li>Let the dumbbells hang straight down under your shoulders for a full back stretch.</li><li>Pull both dumbbells up toward your hips/waist by driving your elbows back and squeezing your shoulder blades together.</li><li>Pause 1 second at the top, then lower slowly under control. (Alternatively: do 1 arm at a time with your free hand braced on a bench/couch!)</li></ol>
+          <div class="cue-grid">
+            <div class="cue"><strong>What it should feel like</strong>Your middle back and sides of your back (lats) squeezing tight.</div>
+            <div class="cue warn"><strong>Avoid this mistake</strong>Rounding your lower back or jerking your torso upright to cheat the weight up. Keep your chest angle locked.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="slide" data-group="Day 2 · Pull">
+      <span class="badge pull">Day 2 · Pull · Exercise 6 of 11</span>
+      <h2>Bent-Over Rear Delt Flyes</h2>
+      <p class="subtitle">Rear Shoulders · Upper Back (Posture & 3D Shoulders)</p>
+      <div class="grid-2">
+        <div class="diagram-card">
+          <svg class="diagram-svg" viewBox="0 0 580 300" xmlns="http://www.w3.org/2000/svg"><circle cx="145" cy="96" r="15" fill="#94a3b8"/><ellipse cx="145" cy="132" rx="28" ry="18" fill="#cbd5e1"/><circle cx="122" cy="126" r="8" fill="#38bdf8"/><circle cx="168" cy="126" r="8" fill="#38bdf8"/><line x1="122" y1="132" x2="126" y2="206" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/><line x1="168" y1="132" x2="164" y2="206" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/><rect x="115" y="206" width="22" height="12" rx="4" fill="#38bdf8"/><rect x="153" y="206" width="22" height="12" rx="4" fill="#38bdf8"/><line x1="128" y1="150" x2="122" y2="250" stroke="#475569" stroke-width="10" stroke-linecap="round"/><line x1="162" y1="150" x2="168" y2="250" stroke="#475569" stroke-width="10" stroke-linecap="round"/><text x="145" y="280" fill="#94a3b8" font-size="13" text-anchor="middle" font-weight="600">START (HINGED FORWARD)</text><path d="M268 150 L302 150" stroke="#a78bfa" stroke-width="3" stroke-dasharray="5 4"/><polygon points="302,144 314,150 302,156" fill="#a78bfa"/><circle cx="435" cy="96" r="15" fill="#94a3b8"/><ellipse cx="435" cy="132" rx="28" ry="18" fill="#cbd5e1"/><circle cx="412" cy="126" r="10" fill="#38bdf8"/><circle cx="458" cy="126" r="10" fill="#38bdf8"/><line x1="412" y1="128" x2="342" y2="122" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/><line x1="458" y1="128" x2="528" y2="122" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/><rect x="328" y="112" width="14" height="22" rx="4" fill="#38bdf8"/><rect x="528" y="112" width="14" height="22" rx="4" fill="#38bdf8"/><line x1="418" y1="150" x2="412" y2="250" stroke="#475569" stroke-width="10" stroke-linecap="round"/><line x1="452" y1="150" x2="458" y2="250" stroke="#475569" stroke-width="10" stroke-linecap="round"/><path d="M362 192 Q336 168 338 142" fill="none" stroke="#38bdf8" stroke-width="3"/><polygon points="333,144 339,132 344,144" fill="#38bdf8"/><path d="M508 192 Q534 168 532 142" fill="none" stroke="#38bdf8" stroke-width="3"/><polygon points="526,144 531,132 537,144" fill="#38bdf8"/><text x="435" y="280" fill="#94a3b8" font-size="13" text-anchor="middle" font-weight="600">TOP (OPEN WINGS WIDE)</text></svg>
+          <div class="meta-row">
+            <div class="meta-box"><div class="meta-label">Sets × Reps</div><div class="meta-val">3 × 12–15</div></div>
+            <div class="meta-box"><div class="meta-label">Rest</div><div class="meta-val">60s</div></div>
+            <div class="meta-box"><div class="meta-label">Start</div><div class="meta-val">4–7 kg/hand</div></div>
+          </div>
+          <div class="yt-row">
+            <a class="yt-btn " href="https://www.youtube.com/watch?v=lPt0GqwaqEw" target="_blank" rel="noopener">▶ Watch Form Demo (YouTube)</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>How to do it</h3>
+          <ol class="steps"><li>Sit on the edge of a bench/chair and lean your chest down toward your thighs (or hinge forward standing with a flat back).</li><li>Hold light dumbbells hanging below your chest with palms facing each other and a slight bend in your elbows.</li><li>Sweep both arms wide out to the sides — like opening wings — until your arms are in line with your torso.</li><li>Lower slowly back together. Keep the motion smooth, no swinging.</li></ol>
+          <div class="cue-grid">
+            <div class="cue"><strong>What it should feel like</strong>A targeted burn right on the back of your shoulders.</div>
+            <div class="cue warn"><strong>Avoid this mistake</strong>Using weights too heavy so you end up doing a row or swinging your back up. These muscles are small — light and strict wins.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="slide" data-group="Day 2 · Pull">
+      <span class="badge pull">Day 2 · Pull · Exercise 7 of 11</span>
+      <h2>Dumbbell Bicep & Hammer Curls</h2>
+      <p class="subtitle">Biceps · Forearms</p>
+      <div class="grid-2">
+        <div class="diagram-card">
+          <svg class="diagram-svg" viewBox="0 0 580 300" xmlns="http://www.w3.org/2000/svg"><circle cx="145" cy="68" r="15" fill="#94a3b8"/><line x1="145" y1="88" x2="145" y2="176" stroke="#cbd5e1" stroke-width="16" stroke-linecap="round"/><line x1="145" y1="176" x2="142" y2="254" stroke="#94a3b8" stroke-width="11" stroke-linecap="round"/><line x1="145" y1="100" x2="145" y2="174" stroke="#e2e8f0" stroke-width="9" stroke-linecap="round"/><line x1="149" y1="108" x2="149" y2="140" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/><rect x="132" y="174" width="26" height="14" rx="4" fill="#38bdf8"/><text x="145" y="280" fill="#94a3b8" font-size="13" text-anchor="middle" font-weight="600">BOTTOM (FULL STRETCH)</text><path d="M268 150 L302 150" stroke="#a78bfa" stroke-width="3" stroke-dasharray="5 4"/><polygon points="302,144 314,150 302,156" fill="#a78bfa"/><circle cx="435" cy="68" r="15" fill="#94a3b8"/><line x1="435" y1="88" x2="435" y2="176" stroke="#cbd5e1" stroke-width="16" stroke-linecap="round"/><line x1="435" y1="176" x2="432" y2="254" stroke="#94a3b8" stroke-width="11" stroke-linecap="round"/><line x1="435" y1="100" x2="435" y2="144" stroke="#e2e8f0" stroke-width="9" stroke-linecap="round"/><line x1="435" y1="144" x2="466" y2="106" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/><ellipse cx="443" cy="124" rx="7" ry="12" fill="#38bdf8"/><rect x="458" y="92" width="26" height="14" rx="4" fill="#38bdf8"/><path d="M466 172 Q490 144 480 116" fill="none" stroke="#38bdf8" stroke-width="3"/><polygon points="475,119 477,106 486,115" fill="#38bdf8"/><text x="435" y="280" fill="#94a3b8" font-size="13" text-anchor="middle" font-weight="600">TOP (ELBOWS PINNED)</text></svg>
+          <div class="meta-row">
+            <div class="meta-box"><div class="meta-label">Sets × Reps</div><div class="meta-val">3 × 10–12</div></div>
+            <div class="meta-box"><div class="meta-label">Rest</div><div class="meta-val">60s</div></div>
+            <div class="meta-box"><div class="meta-label">Start</div><div class="meta-val">8–12 kg/hand</div></div>
+          </div>
+          <div class="yt-row">
+            <a class="yt-btn " href="https://www.youtube.com/watch?v=oNrWBzAYu8E" target="_blank" rel="noopener">▶ Regular Curl Demo</a><a class="yt-btn secondary" href="https://www.youtube.com/watch?v=8XLxfXROrTo" target="_blank" rel="noopener">▶ Hammer Curl Demo</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>How to do it</h3>
+          <ol class="steps"><li>Stand tall holding dumbbells at your sides with elbows pinned gently against your ribs.</li><li>Curl the dumbbells up toward your shoulders without swinging your torso back.</li><li>Squeeze your biceps hard at the top, then lower all the way down until your arms are straight (full stretch).</li><li>Switch grip between sessions: palms facing UP (Regular Curl) one day, thumbs pointing UP like holding hammers (Hammer Curl) the next.</li></ol>
+          <div class="cue-grid">
+            <div class="cue"><strong>What it should feel like</strong>Tight pump and squeeze across the front of your upper arms.</div>
+            <div class="cue warn"><strong>Avoid this mistake</strong>Swinging your shoulders/elbows forward or cutting the bottom half short. Straighten your arm fully on every rep.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="slide" data-group="Day 3 · Legs & Core">
+      <span class="badge legs">Day 3 · Legs & Core · Exercise 8 of 11</span>
+      <h2>Bulgarian Split Squats</h2>
+      <p class="subtitle">Quads · Glutes (King of Home Leg Exercises)</p>
+      <div class="grid-2">
+        <div class="diagram-card">
+          <svg class="diagram-svg" viewBox="0 0 580 300" xmlns="http://www.w3.org/2000/svg"><rect x="48" y="186" width="66" height="68" rx="6" fill="#334155"/><circle cx="170" cy="64" r="15" fill="#94a3b8"/><line x1="168" y1="84" x2="156" y2="158" stroke="#cbd5e1" stroke-width="16" stroke-linecap="round"/><line x1="156" y1="158" x2="176" y2="254" stroke="#94a3b8" stroke-width="11" stroke-linecap="round"/><line x1="162" y1="166" x2="170" y2="208" stroke="#34d399" stroke-width="7" stroke-linecap="round"/><line x1="156" y1="158" x2="124" y2="200" stroke="#64748b" stroke-width="10" stroke-linecap="round"/><line x1="124" y1="200" x2="94" y2="184" stroke="#64748b" stroke-width="10" stroke-linecap="round"/><line x1="164" y1="96" x2="164" y2="168" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/><rect x="150" y="168" width="28" height="14" rx="4" fill="#38bdf8"/><text x="145" y="280" fill="#94a3b8" font-size="13" text-anchor="middle" font-weight="600">START (BACK FOOT ON COUCH)</text><path d="M268 150 L302 150" stroke="#a78bfa" stroke-width="3" stroke-dasharray="5 4"/><polygon points="302,144 314,150 302,156" fill="#a78bfa"/><rect x="338" y="186" width="66" height="68" rx="6" fill="#334155"/><circle cx="472" cy="112" r="15" fill="#94a3b8"/><line x1="468" y1="130" x2="446" y2="196" stroke="#cbd5e1" stroke-width="16" stroke-linecap="round"/><line x1="446" y1="196" x2="496" y2="202" stroke="#34d399" stroke-width="12" stroke-linecap="round"/><line x1="496" y1="202" x2="492" y2="254" stroke="#94a3b8" stroke-width="11" stroke-linecap="round"/><line x1="446" y1="196" x2="424" y2="242" stroke="#64748b" stroke-width="10" stroke-linecap="round"/><line x1="424" y1="242" x2="386" y2="184" stroke="#64748b" stroke-width="10" stroke-linecap="round"/><line x1="464" y1="142" x2="464" y2="212" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/><rect x="450" y="212" width="28" height="14" rx="4" fill="#38bdf8"/><path d="M518 134 L518 186" stroke="#34d399" stroke-width="3"/><polygon points="512,184 518,196 524,184" fill="#34d399"/><text x="445" y="280" fill="#94a3b8" font-size="13" text-anchor="middle" font-weight="600">BOTTOM (DROP STRAIGHT DOWN)</text></svg>
+          <div class="meta-row">
+            <div class="meta-box"><div class="meta-label">Sets × Reps</div><div class="meta-val">3 × 8–12/leg</div></div>
+            <div class="meta-box"><div class="meta-label">Rest</div><div class="meta-val">90–120s</div></div>
+            <div class="meta-box"><div class="meta-label">Start</div><div class="meta-val">BW → 12 kg</div></div>
+          </div>
+          <div class="yt-row">
+            <a class="yt-btn " href="https://www.youtube.com/watch?v=HPg2C2QZmgU" target="_blank" rel="noopener">▶ Watch Form Demo (YouTube)</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>How to do it</h3>
+          <ol class="steps"><li>Stand about 2 feet in front of your couch or bench, facing away from it, holding dumbbells at your sides.</li><li>Place the top of one foot (laces down) back onto the couch/bench behind you.</li><li>Lower your back knee straight down toward the floor while keeping your front foot flat and torso leaned slightly forward.</li><li>Drive hard through your front foot to stand back up. Finish all reps on one leg, then swap legs.</li></ol>
+          <div class="cue-grid">
+            <div class="cue"><strong>What it should feel like</strong>Your front quad and glute working brutally hard — even light dumbbells feel heavy here.</div>
+            <div class="cue warn"><strong>Avoid this mistake</strong>Standing too close to the couch (front heel lifts up) or balancing on a tightrope. Keep feet hip-width apart for stability.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="slide" data-group="Day 3 · Legs & Core">
+      <span class="badge legs">Day 3 · Legs & Core · Exercise 9 of 11</span>
+      <h2>Dumbbell Romanian Deadlifts (RDLs)</h2>
+      <p class="subtitle">Hamstrings · Glutes · Lower Back</p>
+      <div class="grid-2">
+        <div class="diagram-card">
+          <svg class="diagram-svg" viewBox="0 0 580 300" xmlns="http://www.w3.org/2000/svg"><circle cx="150" cy="64" r="15" fill="#94a3b8"/><line x1="150" y1="84" x2="150" y2="168" stroke="#cbd5e1" stroke-width="16" stroke-linecap="round"/><line x1="150" y1="168" x2="148" y2="254" stroke="#94a3b8" stroke-width="11" stroke-linecap="round"/><line x1="146" y1="176" x2="144" y2="218" stroke="#34d399" stroke-width="6" stroke-linecap="round"/><line x1="156" y1="98" x2="162" y2="174" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/><rect x="148" y="174" width="28" height="14" rx="4" fill="#38bdf8"/><text x="150" y="280" fill="#94a3b8" font-size="13" text-anchor="middle" font-weight="600">TOP (STAND TALL)</text><path d="M268 150 L302 150" stroke="#a78bfa" stroke-width="3" stroke-dasharray="5 4"/><polygon points="302,144 314,150 302,156" fill="#a78bfa"/><circle cx="496" cy="128" r="15" fill="#94a3b8"/><line x1="482" y1="136" x2="404" y2="160" stroke="#cbd5e1" stroke-width="16" stroke-linecap="round"/><line x1="404" y1="160" x2="432" y2="208" stroke="#94a3b8" stroke-width="11" stroke-linecap="round"/><line x1="400" y1="166" x2="424" y2="208" stroke="#34d399" stroke-width="7" stroke-linecap="round"/><line x1="432" y1="208" x2="424" y2="254" stroke="#94a3b8" stroke-width="11" stroke-linecap="round"/><line x1="466" y1="142" x2="454" y2="218" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/><rect x="440" y="218" width="28" height="14" rx="4" fill="#38bdf8"/><path d="M412 134 L374 148" stroke="#34d399" stroke-width="3"/><polygon points="378,153 364,151 374,142" fill="#34d399"/><text x="440" y="280" fill="#94a3b8" font-size="13" text-anchor="middle" font-weight="600">BOTTOM (PUSH HIPS BACK)</text></svg>
+          <div class="meta-row">
+            <div class="meta-box"><div class="meta-label">Sets × Reps</div><div class="meta-val">3 × 8–12</div></div>
+            <div class="meta-box"><div class="meta-label">Rest</div><div class="meta-val">90–120s</div></div>
+            <div class="meta-box"><div class="meta-label">Start</div><div class="meta-val">12–18 kg/hand</div></div>
+          </div>
+          <div class="yt-row">
+            <a class="yt-btn " href="https://www.youtube.com/watch?v=V8Hdl1FiNt4" target="_blank" rel="noopener">▶ Watch Form Demo (YouTube)</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>How to do it</h3>
+          <ol class="steps"><li>Stand hip-width apart holding dumbbells in front of your thighs, knees slightly unlocked (soft bend — NOT a squat).</li><li>Keep your back completely flat and push your hips straight backward (imagine closing a car door with your butt).</li><li>Slide the dumbbells closely down the front of your legs until you feel a strong stretch in your hamstrings (usually mid-shin).</li><li>Drive your hips forward and squeeze your glutes to stand tall.</li></ol>
+          <div class="cue-grid">
+            <div class="cue"><strong>What it should feel like</strong>A deep pulling stretch down the back of your thighs (hamstrings) and glutes.</div>
+            <div class="cue warn"><strong>Avoid this mistake</strong>Bending your knees like a squat OR rounding your lower back to reach the floor. Stop going down once your hips stop moving back.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="slide" data-group="Day 3 · Legs & Core">
+      <span class="badge legs">Day 3 · Legs & Core · Exercise 10 of 11</span>
+      <h2>Single-Leg Dumbbell Calf Raises</h2>
+      <p class="subtitle">Calves (Lower Legs)</p>
+      <div class="grid-2">
+        <div class="diagram-card">
+          <svg class="diagram-svg" viewBox="0 0 580 300" xmlns="http://www.w3.org/2000/svg"><rect x="112" y="236" width="64" height="20" rx="4" fill="#334155"/><circle cx="145" cy="64" r="15" fill="#94a3b8"/><line x1="145" y1="84" x2="145" y2="162" stroke="#cbd5e1" stroke-width="16" stroke-linecap="round"/><line x1="145" y1="162" x2="145" y2="236" stroke="#94a3b8" stroke-width="11" stroke-linecap="round"/><line x1="140" y1="202" x2="140" y2="230" stroke="#34d399" stroke-width="7" stroke-linecap="round"/><line x1="145" y1="236" x2="124" y2="248" stroke="#cbd5e1" stroke-width="7" stroke-linecap="round"/><line x1="158" y1="96" x2="168" y2="166" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/><rect x="155" y="166" width="26" height="14" rx="4" fill="#38bdf8"/><text x="145" y="280" fill="#94a3b8" font-size="13" text-anchor="middle" font-weight="600">BOTTOM (HEEL DROPPED)</text><path d="M268 150 L302 150" stroke="#a78bfa" stroke-width="3" stroke-dasharray="5 4"/><polygon points="302,144 314,150 302,156" fill="#a78bfa"/><rect x="402" y="236" width="64" height="20" rx="4" fill="#334155"/><circle cx="435" cy="48" r="15" fill="#94a3b8"/><line x1="435" y1="68" x2="435" y2="146" stroke="#cbd5e1" stroke-width="16" stroke-linecap="round"/><line x1="435" y1="146" x2="435" y2="216" stroke="#94a3b8" stroke-width="11" stroke-linecap="round"/><ellipse cx="429" cy="198" rx="6" ry="14" fill="#34d399"/><line x1="435" y1="216" x2="446" y2="236" stroke="#cbd5e1" stroke-width="7" stroke-linecap="round"/><line x1="448" y1="80" x2="458" y2="150" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/><rect x="445" y="150" width="26" height="14" rx="4" fill="#38bdf8"/><path d="M484 222 L484 186" stroke="#34d399" stroke-width="3"/><polygon points="478,188 484,176 490,188" fill="#34d399"/><text x="435" y="280" fill="#94a3b8" font-size="13" text-anchor="middle" font-weight="600">TOP (HIGH ON TIPTOE)</text></svg>
+          <div class="meta-row">
+            <div class="meta-box"><div class="meta-label">Sets × Reps</div><div class="meta-val">3 × 12–15/leg</div></div>
+            <div class="meta-box"><div class="meta-label">Rest</div><div class="meta-val">45–60s</div></div>
+            <div class="meta-box"><div class="meta-label">Start</div><div class="meta-val">BW → 12 kg</div></div>
+          </div>
+          <div class="yt-row">
+            <a class="yt-btn " href="https://www.youtube.com/watch?v=2tkZ-DJY6Fg" target="_blank" rel="noopener">▶ Watch Form Demo (YouTube)</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>How to do it</h3>
+          <ol class="steps"><li>Stand with the ball of one foot on a step, weight plate, or thick hardcover book. Hold a wall/doorframe lightly with one hand for balance.</li><li>Hold a dumbbell in your free hand (same side as the working leg).</li><li>Let your heel sink ALL the way down below the edge for a deep 1-second stretch at the bottom.</li><li>Push up onto your tiptoes as high as possible, pause 1 second, and lower slowly. Switch legs.</li></ol>
+          <div class="cue-grid">
+            <div class="cue"><strong>What it should feel like</strong>A sharp burn and deep stretch in the back of your lower leg.</div>
+            <div class="cue warn"><strong>Avoid this mistake</strong>Bouncing fast up and down (your Achilles tendon does the work instead of the calf). Pause at the very bottom every rep.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="slide" data-group="Day 3 · Optional Core">
+      <span class="badge legs">Day 3 · Optional Core · Exercise 11 of 11</span>
+      <h2>Dead Bugs (Abs & Core)</h2>
+      <p class="subtitle">Abs · Deep Core Stability (No Gear Needed)</p>
+      <div class="grid-2">
+        <div class="diagram-card">
+          <svg class="diagram-svg" viewBox="0 0 580 300" xmlns="http://www.w3.org/2000/svg"><line x1="30" y1="238" x2="255" y2="238" stroke="#334155" stroke-width="4"/><circle cx="80" cy="222" r="14" fill="#94a3b8"/><line x1="94" y1="226" x2="176" y2="226" stroke="#cbd5e1" stroke-width="14" stroke-linecap="round"/><ellipse cx="144" cy="222" rx="18" ry="7" fill="#34d399"/><line x1="108" y1="224" x2="108" y2="152" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/><line x1="176" y1="226" x2="176" y2="176" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/><line x1="176" y1="176" x2="222" y2="176" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/><text x="145" y="274" fill="#94a3b8" font-size="13" text-anchor="middle" font-weight="600">START (90° KNEES, BACK FLAT)</text><path d="M268 180 L302 180" stroke="#a78bfa" stroke-width="3" stroke-dasharray="5 4"/><polygon points="302,174 314,180 302,186" fill="#a78bfa"/><line x1="320" y1="238" x2="560" y2="238" stroke="#334155" stroke-width="4"/><circle cx="408" cy="222" r="14" fill="#94a3b8"/><line x1="422" y1="226" x2="496" y2="226" stroke="#cbd5e1" stroke-width="14" stroke-linecap="round"/><ellipse cx="464" cy="222" rx="20" ry="8" fill="#34d399"/><line x1="432" y1="224" x2="432" y2="154" stroke="#64748b" stroke-width="7" stroke-linecap="round"/><line x1="432" y1="224" x2="348" y2="212" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/><line x1="496" y1="226" x2="496" y2="178" stroke="#64748b" stroke-width="9" stroke-linecap="round"/><line x1="496" y1="178" x2="532" y2="178" stroke="#64748b" stroke-width="9" stroke-linecap="round"/><line x1="496" y1="226" x2="554" y2="218" stroke="#e2e8f0" stroke-width="10" stroke-linecap="round"/><text x="445" y="274" fill="#94a3b8" font-size="13" text-anchor="middle" font-weight="600">EXTEND OPPOSITE ARM &amp; LEG</text></svg>
+          <div class="meta-row">
+            <div class="meta-box"><div class="meta-label">Sets × Reps</div><div class="meta-val">3 × 10–12/side</div></div>
+            <div class="meta-box"><div class="meta-label">Rest</div><div class="meta-val">45s</div></div>
+            <div class="meta-box"><div class="meta-label">Start</div><div class="meta-val">Bodyweight</div></div>
+          </div>
+          <div class="yt-row">
+            <a class="yt-btn " href="https://www.youtube.com/watch?v=3eqodmkpkfA" target="_blank" rel="noopener">▶ Watch Form Demo (YouTube)</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>How to do it</h3>
+          <ol class="steps"><li>Lie flat on your back with arms pointing straight at the ceiling and knees bent at 90° in the air (like an upside-down bug).</li><li>Press your lower back FLAT into the floor so there is zero gap under your spine.</li><li>Slowly lower your right arm behind your head and extend your left leg just above the floor at the same time.</li><li>Return to the start and repeat on the opposite arm and leg. Move slowly and exhale as you extend.</li></ol>
+          <div class="cue-grid">
+            <div class="cue"><strong>What it should feel like</strong>Deep tension across your entire stomach trying to stop your back from arching.</div>
+            <div class="cue warn"><strong>Avoid this mistake</strong>Letting your lower back arch off the floor as your leg extends. Only lower your leg as far as you can keep your back glued down.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="slide" data-group="Cheat Sheet">
+      <span class="badge info">Weekly Blueprint &amp; Gear</span>
+      <h2>Weekly Schedule, Rowing &amp; Protein</h2>
+      <p class="subtitle">Keep it simple. Loop Push → Pull → Legs, track your weights/reps on your phone, and hit protein every day.</p>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Sample 6-Day Week (With Your Rower)</h3>
+          <table class="cheat">
+            <tr><th>Day</th><th>Lift (~25 min)</th><th>Concept2 Rower</th></tr>
+            <tr><td><strong>Mon</strong></td><td>Push (Ex 1–4)</td><td>Optional 20–30m Zone 2</td></tr>
+            <tr><td><strong>Tue</strong></td><td>Pull (Ex 5–7)</td><td>—</td></tr>
+            <tr><td><strong>Wed</strong></td><td>Legs &amp; Core (Ex 8–11)</td><td>—</td></tr>
+            <tr><td><strong>Thu</strong></td><td>Push (Ex 1–4)</td><td>20–30m Zone 2 (Damper 4–5)</td></tr>
+            <tr><td><strong>Fri</strong></td><td>Pull (Ex 5–7)</td><td>—</td></tr>
+            <tr><td><strong>Sat</strong></td><td>Legs &amp; Core (Ex 8–11)</td><td>—</td></tr>
+            <tr><td><strong>Sun</strong></td><td>Rest</td><td>30m Zone 2 Row (or rest)</td></tr>
+          </table>
+          <p style="margin-top:10px; font-size:0.84rem; color:var(--muted);">Busy week? Even 3 lifting days (Mon/Wed/Fri) still builds great muscle.</p>
+        </div>
+        <div class="card">
+          <h3>Nutrition &amp; Gear Essentials</h3>
+          <ul style="padding-left:18px; display:flex; flex-direction:column; gap:10px; font-size:0.9rem;">
+            <li><strong>Daily protein target:</strong> Aim for <strong>150–170 g/day</strong>. A double-scoop whey isolate shake (~50 g) makes this easy even when appetite is low.</li>
+            <li><strong>Best starter dumbbells (Free AU delivery):</strong> <a class="inline" href="https://www.amazon.com.au/dp/B08QCHB8MS" target="_blank">fitnessLAB 2×24 kg Pair (~$240–$280)</a> or <a class="inline" href="https://www.kogan.com/au/buy/cortex-v1-adjustable-dumbbell-525lbs-pair-09347166030016" target="_blank">LSG 2×24 kg ($209 + ship)</a>.</li>
+            <li><strong>Buy-once dial pair (never outgrow):</strong> <a class="inline" href="https://www.powertrain.com.au/powertrain-2x-40kg-adjustable-dumbbells-pair-fast-dial-free-weights-set-for-home-gym-fitness-strength-training.html" target="_blank">Powertrain 2×40 kg Pair ($449 + ship)</a>.</li>
+            <li><strong>Local plate-loaded (indestructible):</strong> <a class="inline" href="https://dynamofitness.com.au/products/5kg-30kg-adjustable-dumbbell-set" target="_blank">Dynamo Fitness 5–30 kg Set ($275)</a>.</li>
+            <li><strong>Tracking app:</strong> Download <strong>Hevy</strong> or <strong>Strong</strong> (free on Android) — log every set so you always know what weight/reps to beat next time.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <button class="nav-btn" id="prevBtn" onclick="step(-1)">← Previous</button>
+    <div class="hint">
+      <span class="hint-desktop">Use <strong>← / →</strong> arrow keys · Tap red buttons for 1-min video demos</span>
+      <span class="hint-mobile">Swipe left / right</span>
+    </div>
+    <button class="nav-btn" id="nextBtn" onclick="step(1)">Next →</button>
+  </footer>
+</div>
+
+<script>
+const slides = Array.from(document.querySelectorAll(".slide"));
+const slideTitles = ["Overview — 10-Exercise Plan","Basics — Gym Lingo","1. Dumbbell Press (Bench or Floor)","2. Dumbbell Overhead Press","3. Dumbbell Lateral Raises","4. Overhead Dumbbell Tricep Extension","5. Bent-Over Dumbbell Rows","6. Bent-Over Rear Delt Flyes","7. Dumbbell Bicep & Hammer Curls","8. Bulgarian Split Squats","9. Dumbbell Romanian Deadlifts (RDLs)","10. Single-Leg Dumbbell Calf Raises","11. Dead Bugs (Abs & Core)","Weekly Schedule & Gear"];
+let cur = 0;
+
+const pillsSpec = [
+  { label: "Overview", idx: 0 },
+  { label: "Basics", idx: 1 },
+  { label: "Push (1–4)", idx: 2 },
+  { label: "Pull (5–7)", idx: 6 },
+  { label: "Legs (8–11)", idx: 9 },
+  { label: "Schedule & Gear", idx: 13 }
+];
+
+const pillsRoot = document.getElementById("navPills");
+pillsSpec.forEach(function(p) {
+  const b = document.createElement("button");
+  b.className = "pill";
+  b.textContent = p.label;
+  b.onclick = function() { goTo(p.idx); };
+  pillsRoot.appendChild(b);
+});
+
+const jumpSelect = document.getElementById("jumpSelect");
+slideTitles.forEach(function(title, i) {
+  const opt = document.createElement("option");
+  opt.value = i;
+  opt.textContent = title;
+  jumpSelect.appendChild(opt);
+});
+jumpSelect.addEventListener("change", function(e) {
+  goTo(parseInt(e.target.value, 10));
+});
+
+function render() {
+  slides.forEach(function(s, i) { s.classList.toggle("active", i === cur); });
+  document.getElementById("counter").textContent = (cur + 1) + " / " + slides.length;
+  document.getElementById("progressBar").style.width = (((cur + 1) / slides.length) * 100) + "%";
+  document.getElementById("prevBtn").disabled = cur === 0;
+  document.getElementById("nextBtn").disabled = cur === slides.length - 1;
+  jumpSelect.value = cur;
+
+  const pills = Array.from(pillsRoot.querySelectorAll(".pill"));
+  let activeIdx = 0;
+  pillsSpec.forEach(function(p, i) { if (cur >= p.idx) activeIdx = i; });
+  pills.forEach(function(b, i) {
+    const isAct = i === activeIdx;
+    b.classList.toggle("active", isAct);
+    if (isAct && b.scrollIntoView) {
+      b.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    }
+  });
+  document.querySelector("main").scrollTop = 0;
+  if (history.replaceState) {
+    history.replaceState(null, "", "#slide-" + (cur + 1));
+  }
+}
+
+function goTo(i) { cur = Math.max(0, Math.min(slides.length - 1, i)); render(); }
+function step(d) { goTo(cur + d); }
+
+document.addEventListener("keydown", function(e) {
+  if (e.target && (e.target.tagName === "SELECT" || e.target.tagName === "INPUT")) return;
+  if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); step(1); }
+  if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+});
+
+// Touch swipe support for Android/mobile
+var touchStartX = 0, touchStartY = 0, touchActive = false;
+var mainEl = document.querySelector("main");
+mainEl.addEventListener("touchstart", function(e) {
+  if (e.touches.length !== 1) return;
+  touchStartX = e.touches[0].clientX;
+  touchStartY = e.touches[0].clientY;
+  touchActive = true;
+}, { passive: true });
+
+mainEl.addEventListener("touchend", function(e) {
+  if (!touchActive || e.changedTouches.length !== 1) return;
+  touchActive = false;
+  var dx = e.changedTouches[0].clientX - touchStartX;
+  var dy = e.changedTouches[0].clientY - touchStartY;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+    if (dx < 0) step(1);
+    else step(-1);
+  }
+}, { passive: true });
+
+// Open at hash slide if bookmarked
+var m = location.hash.match(/^#slide-(\d+)$/);
+if (m) cur = Math.max(0, Math.min(slides.length - 1, parseInt(m[1], 10) - 1));
+render();
+</script>
+</body>
+</html>
