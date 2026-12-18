@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0b0f17" />
+<meta name="mobile-web-app-capable" content="yes" />
+<title>Pre-Equipment Daily Prep — Bodyweight &amp; Rowing</title>
+<style>
+  :root {
+    --bg: #0b0f17;
+    --panel: #131a27;
+    --panel-2: #192234;
+    --border: #273248;
+    --text: #eef2ff;
+    --muted: #9aa7bd;
+    --dayA: #38bdf8;
+    --dayB: #34d399;
+    --accent: #a78bfa;
+    --warn: #fbbf24;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+  }
+  header {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(11, 15, 23, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    padding-top: max(12px, env(safe-area-inset-top));
+  }
+  .header-inner {
+    max-width: 820px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .brand { font-weight: 700; font-size: 0.95rem; display: flex; align-items: center; gap: 8px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, var(--dayA), var(--dayB)); }
+  .switch-link {
+    font-size: 0.8rem; font-weight: 600; color: var(--accent);
+    text-decoration: none; border: 1px solid rgba(167,139,250,0.4);
+    padding: 5px 10px; border-radius: 999px; white-space: nowrap;
+  }
+  .switch-link:hover { background: rgba(167,139,250,0.12); }
+
+  .wrap { max-width: 820px; margin: 0 auto; padding: 16px 14px 48px; }
+  .tabs {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px;
+  }
+  .tab {
+    background: var(--panel); border: 1px solid var(--border); color: var(--muted);
+    padding: 12px 10px; border-radius: 12px; cursor: pointer; text-align: left;
+    transition: all 0.15s;
+  }
+  .tab strong { display: block; font-size: 0.96rem; color: var(--text); }
+  .tab span { font-size: 0.78rem; display: block; margin-top: 2px; }
+  .tab.active-a { border-color: var(--dayA); background: rgba(56,189,248,0.1); }
+  .tab.active-b { border-color: var(--dayB); background: rgba(52,211,153,0.1); }
+
+  .day-panel { display: none; }
+  .day-panel.active { display: block; }
+
+  .day-head {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+    padding: 16px; margin-bottom: 14px;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  }
+  .day-head h1 { font-size: 1.35rem; line-height: 1.2; }
+  .day-head p { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
+  .prog-chip {
+    background: var(--panel-2); border: 1px solid var(--border);
+    padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
+    color: var(--text); white-space: nowrap;
+  }
+
+  .ex-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+    padding: 16px; margin-bottom: 14px; transition: border-color 0.15s, opacity 0.15s;
+  }
+  .ex-card.done { border-color: rgba(52,211,153,0.45); opacity: 0.78; }
+  .ex-top {
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+    margin-bottom: 10px;
+  }
+  .ex-title { font-size: 1.1rem; font-weight: 700; }
+  .ex-meta { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+  .check-btn {
+    background: var(--panel-2); border: 1px solid var(--border); color: var(--text);
+    padding: 8px 12px; border-radius: 10px; font-size: 0.82rem; font-weight: 700;
+    cursor: pointer; white-space: nowrap; flex-shrink: 0;
+  }
+  .ex-card.done .check-btn { background: rgba(52,211,153,0.18); border-color: var(--dayB); color: var(--dayB); }
+
+  .pills-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .stat {
+    background: var(--panel-2); border: 1px solid var(--border);
+    padding: 4px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
+  }
+  .stat span { color: var(--muted); font-weight: 500; margin-right: 4px; }
+
+  .diagram-svg {
+    width: 100%; height: auto; border-radius: 10px;
+    background: #0a0f19; border: 1px solid #1d273b; margin-bottom: 12px; display: block;
+  }
+
+  ol.steps { padding-left: 19px; display: flex; flex-direction: column; gap: 6px; font-size: 0.9rem; margin-bottom: 12px; }
+  ol.steps li::marker { color: var(--accent); font-weight: 700; }
+
+  .cue {
+    background: var(--panel-2); border-left: 3px solid var(--warn);
+    padding: 9px 12px; border-radius: 8px; font-size: 0.84rem; margin-bottom: 12px;
+  }
+  .cue strong { color: var(--warn); }
+
+  .yt-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 10px 14px; border-radius: 10px; background: #dc2626; color: #fff;
+    text-decoration: none; font-weight: 600; font-size: 0.86rem; width: 100%;
+  }
+  .yt-btn:hover { background: #ef4444; }
+  .note-box {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    padding: 13px 15px; font-size: 0.86rem; color: var(--muted); margin-top: 8px;
+  }
+  .note-box strong { color: var(--text); }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="brand"><span class="dot"></span> Daily Prep (Pre-Dumbbells)</div>
+    <a class="switch-link" href="./index.html">Full Dumbbell Plan →</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="tabs">
+    <button class="tab" id="tabA" onclick="setDay('day-a')">
+      <strong>Day A · Row + Core</strong>
+      <span>~35 min · C2 Rower + Abs</span>
+    </button>
+    <button class="tab" id="tabB" onclick="setDay('day-b')">
+      <strong>Day B · Bodyweight Strength</strong>
+      <span>~15–20 min · Push &amp; Legs</span>
+    </button>
+  </div>
+
+  <!-- DAY A -->
+  <section class="day-panel" id="day-a">
+    <div class="day-head">
+      <div>
+        <h1>Day A — Rowing &amp; Core</h1>
+        <p>Steady aerobic conditioning + back/leg endurance + core stability.</p>
+      </div>
+      <div class="prog-chip" id="progA">0 / 3 done</div>
+    </div>
+
+    <article class="ex-card" data-day="a" data-id="row">
+      <div class="ex-top">
+        <div>
+          <div class="ex-title">1. Concept2 Rower</div>
+          <div class="ex-meta">Cardio · Back · Legs</div>
+        </div>
+        <button class="check-btn" onclick="toggleDone(this)">✓ Done</button>
+      </div>
+      <div class="pills-row">
+        <div class="stat"><span>Time</span>30 min</div>
+        <div class="stat"><span>Damper</span>4–5</div>
+        <div class="stat"><span>Pace</span>Steady (can talk in short sentences)</div>
+      </div>
+      <ol class="steps">
+        <li>Push with your legs first, then lean back slightly, then pull the handle to your lower ribs.</li>
+        <li>Return in reverse order: arms away → hinge forward → bend knees.</li>
+        <li>Keep stroke rate smooth around <strong>20–24 spm</strong> rather than frantic pulling.</li>
+      </ol>
+      <div class="cue"><strong>Tip:</strong> Don't kill yourself on every row — steady Zone 2 builds stamina without wrecking recovery for tomorrow's strength day.</div>
+    </article>
+
+    <article class="ex-card" data-day="a" data-id="deadbugs">
+      <div class="ex-top">
+        <div>
+          <div class="ex-title">2. Dead Bugs</div>
+          <div class="ex-meta">Deep Abs · Spine Stability</div>
+        </div>
+        <button class="check-btn" onclick="toggleDone(this)">✓ Done</button>
+      </div>
+      <div class="pills-row">
+        <div class="stat"><span>Sets × Reps</span>3 × 10–12 / side</div>
+        <div class="stat"><span>Rest</span>45s</div>
+      </div>
+      <svg class="diagram-svg" viewBox="0 0 580 270" xmlns="http://www.w3.org/2000/svg">
+        <line x1="30" y1="215" x2="255" y2="215" stroke="#334155" stroke-width="4"/>
+        <circle cx="80" cy="199" r="14" fill="#94a3b8"/>
+        <line x1="94" y1="203" x2="176" y2="203" stroke="#cbd5e1" stroke-width="14" stroke-linecap="round"/>
+        <ellipse cx="144" cy="199" rx="18" ry="7" fill="#38bdf8"/>
+        <line x1="108" y1="201" x2="108" y2="129" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/>
+        <line x1="176" y1="203" x2="176" y2="153" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/>
+        <line x1="176" y1="153" x2="222" y2="153" stroke="#94a3b8" stroke-width="10" stroke-linecap="round"/>
+        <text x="145" y="248" fill="#94a3b8" font-size="13" text-anchor="middle" font-weight="600">START (90° KNEES, BACK FLAT)</text>
+        <path d="M268 160 L302 160" stroke="#a78bfa" stroke-width="3" stroke-dasharray="5 4"/>
+        <polygon points="302,154 314,160 302,166" fill="#a78bfa"/>
+        <line x1="320" y1="215" x2="560" y2="215" stroke="#334155" stroke-width="4"/>
+        <circle cx="408" cy="199" r="14" fill="#94a3b8"/>
+        <line x1="422" y1="203" x2="496" y2="203" stroke="#cbd5e1" stroke-width="14" stroke-linecap="round"/>
+        <ellipse cx="464" cy="199" rx="20" ry="8" fill="#38bdf8"/>
+        <line x1="432" y1="201" x2="432" y2="131" stroke="#64748b" stroke-width="7" stroke-linecap="round"/>
+        <line x1="432" y1="201" x2="348" y2="189" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"/>
+        <line x1="496" y1="203" x2="496" y2="155" stroke="#64748b" stroke-width="9" stroke-linecap="round"/>
+        <line x1="496" y1="155" x2="532" y2="155" stroke="#64748b" stroke-width="9" stroke-linecap="round"/>
+        <line x1="496" y1="203" x2="554" y2="195" stroke="#e2e8f0" stroke-width="10" stroke-linecap="round"/>
+        <text x="445" y="248" fill="#94a3b8" font-size="13" text-anchor="middle" font-weight="600">EXTEND OPPOSITE ARM &amp; LEG</text>
+      </svg>
+      <ol class="steps">
+        <li>Lie flat on your back, arms straight up, knees bent 90° in the air.</li>
+        <li>Press your lower back completely flat into the floor (zero gap).</li>
+        <li>Slowly extend right arm behind your head and left leg out just above the floor, exhaling. Return and swap sides.</li>
+      </ol>
+      <div class="cue"><strong>Avoid:</strong> Letting your lower back arch off the floor — only lower your leg as far as your back stays glued down.</div>
+      <a class="yt-btn" href="https://www.youtube.com/watch?v=3eqodmkpkfA" target="_blank" rel="noopener">▶ Watch Form Demo (YouTube)</a>
+    </article>
+
+    <article class="ex-card" data-day="a" data-id="plank">
+      <div class="ex-top">
+        <div>
+          <div class="ex-title">3. Forearm Plank</div>
+          <div class="ex-meta">Core · Shoulders · Glutes</div>
+        </div>
+        <button class="check-btn" onclick="toggleDone(this)">✓ Done</button>
+      </div>
+      <div class="pills-row">
+        <div class="stat"><span>Sets × Time</span>3 × 30–60s</div>
+        <div class="stat"><span>Rest</span>45s</div>
+      </div>
+      <ol class="steps">
+        <li>Rest on your forearms (elbows directly under shoulders) and toes, forming one straight line from head to heels.</li>
+        <li>Squeeze your glutes and brace your abs like you're about to take a punch.</li>
+        <li>Breathe steadily and stop the set as soon as your hips start sagging.</li>
+      </ol>
+      <div class="cue"><strong>Avoid:</strong> Letting your lower back sag toward the floor or sticking your butt way up in the air.</div>
+      <a class="yt-btn" href="https://www.youtube.com/watch?v=mH5Sfb_KTGg" target="_blank" rel="noopener">▶ Watch Form Demo (YouTube)</a>
+    </article>
+  </section>
+
+  <!-- DAY B -->
+  <section class="day-panel" id="day-b">
+    <div class="day-head">
+      <div>
+        <h1>Day B — Bodyweight Strength</h1>
+        <p>Hits everything rowing misses (chest, shoulders, triceps) + builds leg movement patterns before dumbbells arrive.</p>
+      </div>
+      <div class="prog-chip" id="progB">0 / 5 done</div>
+    </div>
+
+    <article class="ex-card" data-day="b" data-id="pushups">
+      <div class="ex-top">
+        <div>
+          <div class="ex-title">1. Push-Ups</div>
+          <div class="ex-meta">Chest · Front Shoulders · Triceps</div>
+        </div>
+        <button class="check-btn" onclick="toggleDone(this)">✓ Done</button>
+      </div>
+      <div class="pills-row">
+        <div class="stat"><span>Sets × Reps</span>3 × max clean reps</div>
+        <div class="stat"><span>Rest</span>90s</div>
+      </div>
+      <ol class="steps">
+        <li>Hands slightly wider than shoulders, body in a straight rigid line (squeeze abs &amp; glutes).</li>
+        <li>Keep elbows tucked ~45° back (arrow shape, not flared out into a T).</li>
+        <li>Lower slowly until your chest nearly touches the floor, then push all the way back up.</li>
+        <li><em>Too hard for 6+ clean reps?</em> Put your hands on the edge of a sturdy couch or counter (incline push-ups) until you build up.</li>
+      </ol>
+      <div class="cue"><strong>Avoid:</strong> Half reps or letting your hips sag. Full range of motion beats high sloppy rep counts.</div>
+      <a class="yt-btn" href="https://www.youtube.com/watch?v=WDIpL0pjun0" target="_blank" rel="noopener">▶ Watch Form Demo (YouTube)</a>
+    </article>
+
+    <article class="ex-card" data-day="b" data-id="pike">
+      <div class="ex-top">
+        <div>
+          <div class="ex-title">2. Pike Push-Ups</div>
+          <div class="ex-meta">Shoulders · Triceps (Preps for Overhead Press)</div>
+        </div>
+        <button class="check-btn" onclick="toggleDone(this)">✓ Done</button>
+      </div>
+      <div class="pills-row">
+        <div class="stat"><span>Sets × Reps</span>3 × 6–12</div>
+        <div class="stat"><span>Rest</span>90s</div>
+      </div>
+      <ol class="steps">
+        <li>Start in a push-up position, then walk your feet in and push your hips high so your body forms an upside-down "V".</li>
+        <li>Bend your elbows to lower the top of your head forward and down toward the floor just in front of your hands (triangle shape).</li>
+        <li>Press smoothly back up until your arms are straight.</li>
+      </ol>
+      <div class="cue"><strong>Tip:</strong> Look back between your feet (not straight at the floor) so your shoulders do the pressing.</div>
+      <a class="yt-btn" href="https://www.youtube.com/watch?v=2b5t0Cu2nQI" target="_blank" rel="noopener">▶ Watch Form Demo (YouTube)</a>
+    </article>
+
+    <article class="ex-card" data-day="b" data-id="bss">
+      <div class="ex-top">
+        <div>
+          <div class="ex-title">3. Bodyweight Bulgarian Split Squats</div>
+          <div class="ex-meta">Quads · Glutes (Exact same move you'll load with dumbbells)</div>
+        </div>
+        <button class="check-btn" onclick="toggleDone(this)">✓ Done</button>
+      </div>
+      <div class="pills-row">
+        <div class="stat"><span>Sets × Reps</span>3 × 10–15 / leg</div>
+        <div class="stat"><span>Rest</span>90s</div>
+      </div>
+      <svg class="diagram-svg" viewBox="0 0 580 285" xmlns="http://www.w3.org/2000/svg">
+        <rect x="48" y="176" width="66" height="68" rx="6" fill="#334155"/>
+        <circle cx="170" cy="54" r="15" fill="#94a3b8"/>
+        <line x1="168" y1="74" x2="156" y2="148" stroke="#cbd5e1" stroke-width="16" stroke-linecap="round"/>
+        <line x1="156" y1="148" x2="176" y2="244" stroke="#94a3b8" stroke-width="11" stroke-linecap="round"/>
+        <line x1="162" y1="156" x2="170" y2="198" stroke="#34d399" stroke-width="7" stroke-linecap="round"/>
+        <line x1="156" y1="148" x2="124" y2="190" stroke="#64748b" stroke-width="10" stroke-linecap="round"/>
+        <line x1="124" y1="190" x2="94" y2="174" stroke="#64748b" stroke-width="10" stroke-linecap="round"/>
+        <text x="145" y="270" fill="#94a3b8" font-size="13" text-anchor="middle" font-weight="600">START (BACK FOOT ON COUCH)</text>
+        <path d="M268 140 L302 140" stroke="#a78bfa" stroke-width="3" stroke-dasharray="5 4"/>
+        <polygon points="302,134 314,140 302,146" fill="#a78bfa"/>
+        <rect x="338" y="176" width="66" height="68" rx="6" fill="#334155"/>
+        <circle cx="472" cy="102" r="15" fill="#94a3b8"/>
+        <line x1="468" y1="120" x2="446" y2="186" stroke="#cbd5e1" stroke-width="16" stroke-linecap="round"/>
+        <line x1="446" y1="186" x2="496" y2="192" stroke="#34d399" stroke-width="12" stroke-linecap="round"/>
+        <line x1="496" y1="192" x2="492" y2="244" stroke="#94a3b8" stroke-width="11" stroke-linecap="round"/>
+        <line x1="446" y1="186" x2="424" y2="232" stroke="#64748b" stroke-width="10" stroke-linecap="round"/>
+        <line x1="424" y1="232" x2="386" y2="174" stroke="#64748b" stroke-width="10" stroke-linecap="round"/>
+        <path d="M518 124 L518 176" stroke="#34d399" stroke-width="3"/>
+        <polygon points="512,174 518,186 524,174" fill="#34d399"/>
+        <text x="445" y="270" fill="#94a3b8" font-size="13" text-anchor="middle" font-weight="600">BOTTOM (DROP STRAIGHT DOWN)</text>
+      </svg>
+      <ol class="steps">
+        <li>Stand ~2 feet in front of your couch facing away, resting the top of one foot (laces down) behind you on the cushion.</li>
+        <li>Drop your back knee straight toward the floor (slight forward torso lean), keeping your front foot flat.</li>
+        <li>Drive hard through your front foot to stand back up. Finish all reps on one leg, then swap.</li>
+      </ol>
+      <div class="cue"><strong>Tip:</strong> Doing these bodyweight for 2 weeks now saves you from brutal leg soreness once you hold PowerBlocks.</div>
+      <a class="yt-btn" href="https://www.youtube.com/watch?v=HPg2C2QZmgU" target="_blank" rel="noopener">▶ Watch Form Demo (YouTube)</a>
+    </article>
+
+    <article class="ex-card" data-day="b" data-id="bridges">
+      <div class="ex-top">
+        <div>
+          <div class="ex-title">4. Glute Bridges (Single-Leg if Easy)</div>
+          <div class="ex-meta">Hamstrings · Glutes · Lower Back</div>
+        </div>
+        <button class="check-btn" onclick="toggleDone(this)">✓ Done</button>
+      </div>
+      <div class="pills-row">
+        <div class="stat"><span>Sets × Reps</span>3 × 15–20 (or 12/leg)</div>
+        <div class="stat"><span>Rest</span>60s</div>
+      </div>
+      <ol class="steps">
+        <li>Lie on your back with knees bent and feet flat on the floor, heels about a hand's length from your butt.</li>
+        <li>Drive through your heels to lift your hips until your body forms a straight line from shoulders to knees.</li>
+        <li>Squeeze your glutes hard for 1 full second at the top, then lower slowly.</li>
+        <li><em>Too easy?</em> Lift one leg off the floor and do <strong>Single-Leg Glute Bridges</strong> (10–12 per side).</li>
+      </ol>
+      <div class="cue"><strong>Avoid:</strong> Over-arching your lower back at the top — stop once your hips are in line with your torso and squeeze your glutes.</div>
+      <a class="yt-btn" href="https://www.youtube.com/watch?v=nuapk_-Q2BI" target="_blank" rel="noopener">▶ Watch Form Demo (YouTube)</a>
+    </article>
+
+    <article class="ex-card" data-day="b" data-id="calves">
+      <div class="ex-top">
+        <div>
+          <div class="ex-title">5. Single-Leg Calf Raises</div>
+          <div class="ex-meta">Calves (Lower Legs)</div>
+        </div>
+        <button class="check-btn" onclick="toggleDone(this)">✓ Done</button>
+      </div>
+      <div class="pills-row">
+        <div class="stat"><span>Sets × Reps</span>3 × 15 / leg</div>
+        <div class="stat"><span>Rest</span>45s</div>
+      </div>
+      <ol class="steps">
+        <li>Stand with the ball of one foot on a step or thick hardcover book, touching a wall lightly for balance.</li>
+        <li>Let your heel drop ALL the way down below the edge and pause 1 second for a deep stretch.</li>
+        <li>Push all the way up onto your tiptoe, squeeze 1 second, and lower slowly. Switch legs.</li>
+      </ol>
+      <div class="cue"><strong>Avoid:</strong> Bouncing fast — slow down and pause at the bottom every single rep.</div>
+      <a class="yt-btn" href="https://www.youtube.com/watch?v=2tkZ-DJY6Fg" target="_blank" rel="noopener">▶ Watch Form Demo (YouTube)</a>
+    </article>
+  </section>
+
+  <div class="note-box">
+    <strong>Daily Schedule (Until Dumbbells Arrive):</strong> Alternate <strong>Day B → Day A → Day B → Day A</strong> every day. Checkboxes reset automatically each new day. Once your PowerBlocks &amp; bench arrive, tap <strong>Full Dumbbell Plan →</strong> at the top right!
+  </div>
+</div>
+
+<script>
+var todayKey = "prep_" + new Date().toISOString().slice(0, 10);
+var saved = {};
+try { saved = JSON.parse(localStorage.getItem(todayKey) || "{}"); } catch (e) {}
+
+function updateProgress() {
+  ["a", "b"].forEach(function(d) {
+    var cards = Array.from(document.querySelectorAll('.ex-card[data-day="' + d + '"]'));
+    var done = cards.filter(function(c) { return c.classList.contains("done"); }).length;
+    document.getElementById("prog" + d.toUpperCase()).textContent = done + " / " + cards.length + " done";
+  });
+}
+
+function toggleDone(btn) {
+  var card = btn.closest(".ex-card");
+  var id = card.dataset.id;
+  var nowDone = !card.classList.contains("done");
+  card.classList.toggle("done", nowDone);
+  saved[id] = nowDone;
+  try { localStorage.setItem(todayKey, JSON.stringify(saved)); } catch (e) {}
+  updateProgress();
+}
+
+function setDay(dayId) {
+  var isA = dayId === "day-a";
+  document.getElementById("day-a").classList.toggle("active", isA);
+  document.getElementById("day-b").classList.toggle("active", !isA);
+  document.getElementById("tabA").className = "tab" + (isA ? " active-a" : "");
+  document.getElementById("tabB").className = "tab" + (!isA ? " active-b" : "");
+  if (history.replaceState) history.replaceState(null, "", "#" + dayId);
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+document.querySelectorAll(".ex-card").forEach(function(card) {
+  if (saved[card.dataset.id]) card.classList.add("done");
+});
+updateProgress();
+
+var h = (location.hash || "").toLowerCase();
+setDay(h === "#day-a" ? "day-a" : "day-b");
+window.addEventListener("hashchange", function() {
+  setDay(location.hash.toLowerCase() === "#day-a" ? "day-a" : "day-b");
+});
+</script>
+</body>
+</html>
