@@ -157,6 +157,10 @@
 
   ol.steps { padding-left: 20px; display: flex; flex-direction: column; gap: 9px; font-size: 0.94rem; margin-bottom: 14px; }
   ol.steps li::marker { color: var(--accent); font-weight: 700; }
+  .pose-grid { align-items: start; }
+  .pose-title { font-size: 1rem; font-weight: 700; }
+  .pose-how { font-size: 0.9rem; color: var(--muted); }
+  .pose-how strong { color: var(--text); }
   .cue-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
   .cue { background: var(--panel-2); border-radius: 10px; padding: 11px 13px; border-left: 3px solid var(--legs); font-size: 0.86rem; }
   .cue.warn { border-left-color: var(--warn); }
@@ -246,7 +250,7 @@
     <section class="slide active" data-group="Overview">
       <span class="badge info">Beginner Visual Playbook</span>
       <h1>The Zero-Gap Home Dumbbell Plan</h1>
-      <p class="subtitle">10 exercises (+1 optional core move). ~25 minutes per day. Covers every major muscle group with adjustable dumbbells + your rower. Tap any exercise to jump straight to its form guide.</p>
+      <p class="subtitle">10 exercises (+1 optional core move). ~25 minutes per day. Covers every major muscle group with adjustable dumbbells + your rower, plus a short posture block 3 days a week. Tap any exercise to jump straight to its form guide.</p>
       <div class="grid-3">
         <div class="card">
           <span class="badge push">Day 1 · Push</span>
@@ -273,6 +277,12 @@
             <li onclick="goTo(10)"><strong>9. DB Romanian Deadlifts</strong><span class="m">Hamstrings</span></li>
             <li onclick="goTo(11)"><strong>10. Single-Leg Calf Raises</strong><span class="m">Calves</span></li>
             <li onclick="goTo(12)"><strong>11. Dead Bugs (Optional)</strong><span class="m">Abs / Core</span></li>
+          </ul>
+        </div>
+        <div class="card" style="grid-column:1/-1;">
+          <span class="badge info">Posture · Mon / Wed / Sat</span>
+          <ul class="day-list">
+            <li onclick="goTo(13)"><strong>4 floor moves, no gear</strong><span class="m">Upper Back &amp; Shoulders</span></li>
           </ul>
         </div>
       </div>
@@ -619,6 +629,38 @@
     </section>
 
 
+    <section class="slide" id="posture-moves" data-group="Posture">
+      <span class="badge info">Posture · Mon / Wed / Sat · ~20 min</span>
+      <h2>Posture: 4 Floor Moves</h2>
+      <p class="subtitle">No gear needed. Every rep: <strong>chin tucked, shoulder blades back, upper back straight.</strong> Start with empty hands, then use the lightest dumbbell setting on 1–3 when 15 reps feels easy.</p>
+      <div class="grid-2 pose-grid">
+        <div class="diagram-card">
+          <h3 class="pose-title">1. Y, T, W Raises</h3>
+          <svg class="diagram-svg" viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three people lying face down with arms in a Y, a T and a W"><defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fbbf24"/></marker></defs><text x="354" y="16" fill="#94a3b8" font-size="10" font-weight="700" text-anchor="end">SEEN FROM ABOVE</text><polyline points="55,112 52,154" stroke="#94a3b8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none" /><polyline points="69,112 72,154" stroke="#94a3b8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none" /><polyline points="62,70 62,106" stroke="#cbd5e1" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" fill="none" /><polyline points="48,66 28,22" stroke="#c4b5fd" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none" /><polyline points="76,66 96,22" stroke="#c4b5fd" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none" /><circle cx="62" cy="46" r="10" fill="#94a3b8"/><text x="62" y="180" fill="#c4b5fd" font-size="18" font-weight="700" text-anchor="middle">Y</text><polyline points="173,112 170,154" stroke="#94a3b8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none" /><polyline points="187,112 190,154" stroke="#94a3b8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none" /><polyline points="180,70 180,106" stroke="#cbd5e1" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" fill="none" /><polyline points="166,66 130,66" stroke="#c4b5fd" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none" /><polyline points="194,66 230,66" stroke="#c4b5fd" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none" /><circle cx="180" cy="46" r="10" fill="#94a3b8"/><text x="180" y="180" fill="#c4b5fd" font-size="18" font-weight="700" text-anchor="middle">T</text><polyline points="291,112 288,154" stroke="#94a3b8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none" /><polyline points="305,112 308,154" stroke="#94a3b8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none" /><polyline points="298,70 298,106" stroke="#cbd5e1" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" fill="none" /><polyline points="284,66 264,86 256,52" stroke="#c4b5fd" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none" /><polyline points="312,66 332,86 340,52" stroke="#c4b5fd" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none" /><circle cx="298" cy="46" r="10" fill="#94a3b8"/><text x="298" y="180" fill="#c4b5fd" font-size="18" font-weight="700" text-anchor="middle">W</text></svg>
+          <p class="pose-how"><strong>3 rounds · 10–15 of each letter</strong><br>Lie face down, thumbs up. Lift your arms and chest slightly, pause, lower slowly.</p>
+          <div class="yt-row"><a class="yt-btn" href="https://www.youtube.com/watch?v=QdGTI4Lshg4" target="_blank" rel="noopener">▶ Watch demo (YouTube)</a></div>
+        </div>
+        <div class="diagram-card">
+          <h3 class="pose-title">2. Side-Lying Rotation</h3>
+          <svg class="diagram-svg" viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Person lying on their side rotating the top forearm up from the belly"><defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fbbf24"/></marker></defs><line x1="8" y1="146" x2="172" y2="146" stroke="#334155" stroke-width="3"/><polyline points="46,137 18,137" stroke="#94a3b8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none" /><polyline points="108,126 138,122 166,137" stroke="#94a3b8" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none" /><polyline points="54,122 106,126" stroke="#cbd5e1" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" fill="none" /><circle cx="26" cy="121" r="11" fill="#94a3b8"/><polyline points="54,111 90,108" stroke="#c4b5fd" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none" /><polyline points="90,108 88,140" stroke="#c4b5fd" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none" /><line x1="190" y1="146" x2="354" y2="146" stroke="#334155" stroke-width="3"/><polyline points="228,137 200,137" stroke="#94a3b8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none" /><polyline points="290,126 320,122 348,137" stroke="#94a3b8" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none" /><polyline points="236,122 288,126" stroke="#cbd5e1" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" fill="none" /><circle cx="208" cy="121" r="11" fill="#94a3b8"/><polyline points="236,111 272,108" stroke="#c4b5fd" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none" /><polyline points="272,108 274,68" stroke="#c4b5fd" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none" /><path d="M302 128 C322 112 318 84 294 70" stroke="#fbbf24" stroke-width="3" fill="none" stroke-dasharray="6 5" marker-end="url(#ah)"/><text x="88" y="176" fill="#cbd5e1" font-size="13" font-weight="700" text-anchor="middle">START</text><text x="272" y="176" fill="#cbd5e1" font-size="13" font-weight="700" text-anchor="middle">ROTATE UP</text><text x="88" y="30" fill="#94a3b8" font-size="12" font-weight="700" text-anchor="middle">elbow stays on your ribs</text></svg>
+          <p class="pose-how"><strong>3 × 10–15 each side</strong><br>Lie on your side, top elbow bent and tucked into your ribs. Rotate your forearm up, then lower slowly.</p>
+          <div class="yt-row"><a class="yt-btn" href="https://www.youtube.com/watch?v=v5bPOsQbq7g" target="_blank" rel="noopener">▶ Watch demo (YouTube)</a></div>
+        </div>
+        <div class="diagram-card">
+          <h3 class="pose-title">3. Side-Lying Arm Sweep</h3>
+          <svg class="diagram-svg" viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Person lying on their side sweeping a straight top arm from hip to overhead"><defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fbbf24"/></marker></defs><text x="354" y="16" fill="#94a3b8" font-size="10" font-weight="700" text-anchor="end">SEEN FROM ABOVE</text><polyline points="196,58 248,76 300,58" stroke="#94a3b8" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none" /><polyline points="122,58 192,58" stroke="#cbd5e1" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" fill="none" /><circle cx="96" cy="56" r="12" fill="#94a3b8"/><polyline points="126,64 204,86" stroke="#475569" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none" /><polyline points="126,64 128,144" stroke="#475569" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none" /><polyline points="126,64 52,92" stroke="#c4b5fd" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none" /><path d="M202 104 C190 128 172 142 146 146" stroke="#fbbf24" stroke-width="3" fill="none" stroke-dasharray="6 5" marker-end="url(#ah)"/><path d="M110 144 C84 140 66 126 56 110" stroke="#fbbf24" stroke-width="3" fill="none" stroke-dasharray="6 5" marker-end="url(#ah)"/><text x="212" y="106" fill="#cbd5e1" font-size="13" font-weight="700" text-anchor="start">1 HIP</text><text x="128" y="172" fill="#cbd5e1" font-size="13" font-weight="700" text-anchor="middle">2 OUT IN FRONT</text><text x="8" y="36" fill="#c4b5fd" font-size="13" font-weight="700" text-anchor="start">3 OVERHEAD</text></svg>
+          <p class="pose-how"><strong>3 × 10–15 each side</strong><br>Lie on your side with your top arm straight. Sweep it from your hip, out in front, up to overhead and back.</p>
+          <div class="yt-row"><a class="yt-btn" href="https://www.youtube.com/watch?v=KIhv5K_VMAw" target="_blank" rel="noopener">▶ Watch demo (YouTube)</a></div>
+        </div>
+        <div class="diagram-card">
+          <h3 class="pose-title">4. Lying Cobra</h3>
+          <svg class="diagram-svg" viewBox="0 0 360 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Person lying face down, then lifting the chest slightly with arms back"><defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fbbf24"/></marker></defs><line x1="6" y1="140" x2="168" y2="140" stroke="#334155" stroke-width="3"/><polyline points="38,130 102,131 164,134" stroke="#cbd5e1" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none" /><circle cx="20" cy="129" r="10" fill="#94a3b8"/><polyline points="44,124 92,124" stroke="#94a3b8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none" /><text x="86" y="172" fill="#cbd5e1" font-size="13" font-weight="700" text-anchor="middle">START</text><line x1="188" y1="140" x2="354" y2="140" stroke="#334155" stroke-width="3"/><polyline points="226,108 280,130" stroke="#cbd5e1" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none" /><polyline points="280,130 350,134" stroke="#cbd5e1" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none" /><circle cx="209" cy="98" r="10" fill="#94a3b8"/><polyline points="230,104 284,104" stroke="#c4b5fd" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none" /><path d="M214 134 L214 118" stroke="#fbbf24" stroke-width="3" fill="none" stroke-dasharray="6 5" marker-end="url(#ah)"/><text x="272" y="172" fill="#cbd5e1" font-size="13" font-weight="700" text-anchor="middle">HOLD 20–45 SEC</text></svg>
+          <p class="pose-how"><strong>3 holds · 20–45 seconds</strong><br>Lie face down, arms by your sides, thumbs out. Lift your chest slightly and look at the floor, not ahead.</p>
+          <div class="yt-row"><a class="yt-btn" href="https://www.youtube.com/watch?v=hcTILl3cVkQ" target="_blank" rel="noopener">▶ Watch demo (YouTube)</a></div>
+        </div>
+      </div>
+    </section>
+
     <section class="slide" data-group="Cheat Sheet">
       <span class="badge info">Weekly Blueprint &amp; Gear</span>
       <h2>Weekly Schedule, Rowing &amp; Protein</h2>
@@ -628,12 +670,12 @@
           <h3>Sample 6-Day Week (With Your Rower)</h3>
           <table class="cheat">
             <tr><th>Day</th><th>Lift (~25 min)</th><th>Concept2 Rower</th></tr>
-            <tr><td><strong>Mon</strong></td><td>Push (Ex 1–4)</td><td>Optional 20–30m Zone 2</td></tr>
+            <tr><td><strong>Mon</strong></td><td>Push (Ex 1–4) + Posture</td><td>Optional 20–30m Zone 2</td></tr>
             <tr><td><strong>Tue</strong></td><td>Pull (Ex 5–7)</td><td>—</td></tr>
-            <tr><td><strong>Wed</strong></td><td>Legs &amp; Core (Ex 8–11)</td><td>—</td></tr>
+            <tr><td><strong>Wed</strong></td><td>Legs &amp; Core (Ex 8–11) + Posture</td><td>—</td></tr>
             <tr><td><strong>Thu</strong></td><td>Push (Ex 1–4)</td><td>20–30m Zone 2 (Damper 4–5)</td></tr>
             <tr><td><strong>Fri</strong></td><td>Pull (Ex 5–7)</td><td>—</td></tr>
-            <tr><td><strong>Sat</strong></td><td>Legs &amp; Core (Ex 8–11)</td><td>—</td></tr>
+            <tr><td><strong>Sat</strong></td><td>Legs &amp; Core (Ex 8–11) + Posture</td><td>—</td></tr>
             <tr><td><strong>Sun</strong></td><td>Rest</td><td>30m Zone 2 Row (or rest)</td></tr>
           </table>
           <p style="margin-top:10px; font-size:0.84rem; color:var(--muted);">Busy week? Even 3 lifting days (Mon/Wed/Fri) still builds great muscle.</p>
@@ -642,9 +684,7 @@
           <h3>Nutrition &amp; Gear Essentials</h3>
           <ul style="padding-left:18px; display:flex; flex-direction:column; gap:10px; font-size:0.9rem;">
             <li><strong>Daily protein target:</strong> Aim for <strong>150–170 g/day</strong>. A double-scoop whey isolate shake (~50 g) makes this easy even when appetite is low.</li>
-            <li><strong>Best starter dumbbells (Free AU delivery):</strong> <a class="inline" href="https://www.amazon.com.au/dp/B08QCHB8MS" target="_blank">fitnessLAB 2×24 kg Pair (~$240–$280)</a> or <a class="inline" href="https://www.kogan.com/au/buy/cortex-v1-adjustable-dumbbell-525lbs-pair-09347166030016" target="_blank">LSG 2×24 kg ($209 + ship)</a>.</li>
-            <li><strong>Buy-once dial pair (never outgrow):</strong> <a class="inline" href="https://www.powertrain.com.au/powertrain-2x-40kg-adjustable-dumbbells-pair-fast-dial-free-weights-set-for-home-gym-fitness-strength-training.html" target="_blank">Powertrain 2×40 kg Pair ($449 + ship)</a>.</li>
-            <li><strong>Local plate-loaded (indestructible):</strong> <a class="inline" href="https://dynamofitness.com.au/products/5kg-30kg-adjustable-dumbbell-set" target="_blank">Dynamo Fitness 5–30 kg Set ($275)</a>.</li>
+            <li><strong>Your gear:</strong> PowerBlock Elite EXP pair (up to 22.7 kg per hand), JOROTO adjustable bench, Concept2 rower.</li>
             <li><strong>Tracking app:</strong> Download <strong>Hevy</strong> or <strong>Strong</strong> (free on Android) — log every set so you always know what weight/reps to beat next time.</li>
           </ul>
         </div>
@@ -664,7 +704,7 @@
 
 <script>
 const slides = Array.from(document.querySelectorAll(".slide"));
-const slideTitles = ["Overview — 10-Exercise Plan","Basics — Gym Lingo","1. Dumbbell Press (Bench or Floor)","2. Dumbbell Overhead Press","3. Dumbbell Lateral Raises","4. Overhead Dumbbell Tricep Extension","5. Bent-Over Dumbbell Rows","6. Bent-Over Rear Delt Flyes","7. Dumbbell Bicep & Hammer Curls","8. Bulgarian Split Squats","9. Dumbbell Romanian Deadlifts (RDLs)","10. Single-Leg Dumbbell Calf Raises","11. Dead Bugs (Abs & Core)","Weekly Schedule & Gear"];
+const slideTitles = ["Overview — 10-Exercise Plan","Basics — Gym Lingo","1. Dumbbell Press (Bench or Floor)","2. Dumbbell Overhead Press","3. Dumbbell Lateral Raises","4. Overhead Dumbbell Tricep Extension","5. Bent-Over Dumbbell Rows","6. Bent-Over Rear Delt Flyes","7. Dumbbell Bicep & Hammer Curls","8. Bulgarian Split Squats","9. Dumbbell Romanian Deadlifts (RDLs)","10. Single-Leg Dumbbell Calf Raises","11. Dead Bugs (Abs & Core)","Posture — 4 Floor Moves","Weekly Schedule & Gear"];
 let cur = 0;
 
 const pillsSpec = [
@@ -673,7 +713,8 @@ const pillsSpec = [
   { label: "Push (1–4)", idx: 2 },
   { label: "Pull (5–7)", idx: 6 },
   { label: "Legs (8–11)", idx: 9 },
-  { label: "Schedule & Gear", idx: 13 }
+  { label: "Posture", idx: 13 },
+  { label: "Schedule & Gear", idx: 14 }
 ];
 
 const pillsRoot = document.getElementById("navPills");
@@ -752,7 +793,8 @@ mainEl.addEventListener("touchend", function(e) {
 
 // Open at hash slide if bookmarked
 var m = location.hash.match(/^#slide-(\d+)$/);
-if (m) cur = Math.max(0, Math.min(slides.length - 1, parseInt(m[1], 10) - 1));
+if (location.hash === "#posture") cur = slides.findIndex(function(s) { return s.id === "posture-moves"; });
+else if (m) cur = Math.max(0, Math.min(slides.length - 1, parseInt(m[1], 10) - 1));
 render();
 </script>
 </body>
