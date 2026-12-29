@@ -237,7 +237,7 @@
   <header>
     <div class="brand"><span class="dot"></span><span class="brand-title">Zero-Gap Home Dumbbell Guide</span></div>
     <select id="jumpSelect" class="jump-select" aria-label="Jump to slide"></select>
-    <a href="./prep.html" style="font-size:0.76rem;font-weight:600;color:#34d399;text-decoration:none;border:1px solid rgba(52,211,153,0.4);padding:4px 9px;border-radius:999px;white-space:nowrap;">Prep Mode</a><div class="counter" id="counter">1 / 13</div>
+    <a href="./prep.html" style="font-size:0.76rem;font-weight:600;color:#34d399;text-decoration:none;border:1px solid rgba(52,211,153,0.4);padding:4px 9px;border-radius:999px;white-space:nowrap;">Row Only</a><div class="counter" id="counter">1 / 13</div>
   </header>
   <nav class="nav-bar" id="navPills" aria-label="Sections"></nav>
   <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
@@ -251,7 +251,7 @@
         <div class="card">
           <span class="badge push">Day 1 · Push</span>
           <ul class="day-list">
-            <li onclick="goTo(2)"><strong>1. Bench Press / Push-Ups</strong><span class="m">Chest</span></li>
+            <li onclick="goTo(2)"><strong>1. Bench Press</strong><span class="m">Chest</span></li>
             <li onclick="goTo(3)"><strong>2. DB Overhead Press</strong><span class="m">Front Delts</span></li>
             <li onclick="goTo(4)"><strong>3. Lateral Raises</strong><span class="m">Side Delts</span></li>
             <li onclick="goTo(5)"><strong>4. One-Arm Tricep Ext.</strong><span class="m">Triceps</span></li>
@@ -312,7 +312,7 @@
     
     <section class="slide" data-group="Day 1 · Push">
       <span class="badge push">Day 1 · Push · Exercise 1 of 10</span>
-      <h2>Bench Press (or Push-Ups)</h2>
+      <h2>Dumbbell Bench Press</h2>
       <p class="subtitle">Chest (Pecs) · Front Delts · Triceps</p>
       <div class="grid-2">
         <div class="diagram-card">
@@ -323,15 +323,12 @@
             <div class="meta-box"><div class="meta-label">Start</div><div class="meta-val">10–15 kg/hand</div></div>
           </div>
           <div class="yt-row">
-            <a class="yt-btn " href="https://www.youtube.com/watch?v=WDIpL0pjun0" target="_blank" rel="noopener">▶ Push-Up Demo</a>
-            <a class="yt-btn " href="https://www.youtube.com/watch?v=pKZMNVbfUzQ" target="_blank" rel="noopener">▶ Bench Press Demo</a>
+            <a class="yt-btn " href="https://www.youtube.com/watch?v=pKZMNVbfUzQ" target="_blank" rel="noopener">▶ Watch Form Demo (YouTube)</a>
           </div>
         </div>
         <div class="card">
           <h3>How to do it</h3>
-          <div class="cue" style="margin-bottom:12px;"><strong>No bench</strong>Push-ups, 4 sets close to failure. Past 20 clean reps, put your feet up on the couch.</div>
-          <div class="cue" style="margin-bottom:12px;"><strong>With the bench</strong>Bench press 3 × 8–12 instead of the push-ups.</div>
-          <p style="font-weight:700; font-size:0.9rem; margin-bottom:6px;">Bench press</p>
+          <div class="cue" style="margin-bottom:12px;"><strong>No bench yet?</strong>Skip this one and start with the overhead press. Every other exercise works without a bench.</div>
           <ol class="steps"><li>Sit down with the dumbbells standing on your thighs, then lie back and bring them to your chest. Keep your feet flat on the ground.</li><li>Tuck your elbows slightly inward (~45° from your torso — arrow shape, NOT flared straight out like a T).</li><li>Press both dumbbells straight up over your chest until your arms are almost locked out. Don't knock them together at the top.</li><li>Lower slowly for 2 seconds until your hands are beside your chest, then press back up.</li></ol>
           <div class="cue-grid">
             <div class="cue"><strong>What it should feel like</strong>A strong stretch and squeeze across your chest muscles.</div>
@@ -639,7 +636,7 @@
 
 <script>
 const slides = Array.from(document.querySelectorAll(".slide"));
-const slideTitles = ["Overview — 10-Exercise Plan","Basics — Gym Lingo","1. Bench Press (or Push-Ups)","2. Dumbbell Overhead Press","3. Dumbbell Lateral Raises","4. One-Arm Overhead Tricep Extension","5. Bent-Over Dumbbell Rows","6. Bent-Over Rear Delt Flyes","7. Dumbbell Bicep & Hammer Curls","8. Bulgarian Split Squats","9. Dumbbell Romanian Deadlifts (RDLs)","10. Single-Leg Dumbbell Calf Raises","Weekly Schedule & Gear"];
+const slideTitles = ["Overview — 10-Exercise Plan","Basics — Gym Lingo","1. Dumbbell Bench Press","2. Dumbbell Overhead Press","3. Dumbbell Lateral Raises","4. One-Arm Overhead Tricep Extension","5. Bent-Over Dumbbell Rows","6. Bent-Over Rear Delt Flyes","7. Dumbbell Bicep & Hammer Curls","8. Bulgarian Split Squats","9. Dumbbell Romanian Deadlifts (RDLs)","10. Single-Leg Dumbbell Calf Raises","Weekly Schedule & Gear"];
 let cur = 0;
 
 const pillsSpec = [

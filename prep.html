@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#0b0f17" />
 <meta name="mobile-web-app-capable" content="yes" />
-<title>Pre-Equipment Plan — Daily Row &amp; Push-Ups</title>
+<title>Steady Row</title>
 <style>
   :root {
     --bg: #0b0f17;
@@ -49,21 +49,6 @@
   .switch-link:hover { background: rgba(167,139,250,0.12); }
 
   .wrap { max-width: 820px; margin: 0 auto; padding: 16px 14px 48px; }
-  .tabs {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px;
-  }
-  .tab {
-    background: var(--panel); border: 1px solid var(--border); color: var(--muted);
-    padding: 12px 10px; border-radius: 12px; cursor: pointer; text-align: left;
-    transition: all 0.15s;
-  }
-  .tab strong { display: block; font-size: 0.96rem; color: var(--text); }
-  .tab span { font-size: 0.78rem; display: block; margin-top: 2px; }
-  .tab.active-b { border-color: var(--dayB); background: rgba(52,211,153,0.1); }
-  .tab.active-a { border-color: var(--dayA); background: rgba(56,189,248,0.1); }
-
-  .day-panel { display: none; }
-  .day-panel.active { display: block; }
 
   .day-head {
     background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
@@ -119,91 +104,23 @@
   }
   .yt-btn:hover { background: #ef4444; }
 
-  .note-box {
-    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
-    padding: 13px 15px; font-size: 0.86rem; color: var(--muted); margin-top: 8px;
-  }
-  .note-box strong { color: var(--text); }
 </style>
 </head>
 <body>
 <header>
   <div class="header-inner">
-    <div class="brand"><span class="dot"></span> Daily Row + Push Bridge</div>
+    <div class="brand"><span class="dot"></span> Steady Row</div>
     <a class="switch-link" href="./index.html">Full Dumbbell Plan →</a>
   </div>
 </header>
 
 <div class="wrap">
-  <div class="tabs">
-    <button class="tab" id="tabB" onclick="setDay('day-b')">
-      <strong>Day B · Row + Push-Ups</strong>
-      <span>45 min Steady Row + Push-Ups</span>
-    </button>
-    <button class="tab" id="tabA" onclick="setDay('day-a')">
-      <strong>Day A · Steady Row</strong>
-      <span>45 min Normal Steady Row</span>
-    </button>
-  </div>
-
-  <!-- DAY B: 45 MIN STEADY ROW + PUSH-UPS -->
-  <section class="day-panel" id="day-b">
-    <div class="day-head">
-      <div>
-        <h1>Day B — 45 min Row + Push-Ups</h1>
-        <p>Normal steady 45-minute row (Pull, Legs &amp; Core) plus Push-Ups to cover Push (chest, front delts, triceps).</p>
-      </div>
-      <div class="prog-chip" id="progB">0 / 2 done</div>
-    </div>
-
-    <article class="ex-card" data-day="b" data-id="row-b">
-      <div class="ex-top">
-        <div>
-          <div class="ex-title">1. Concept2 Rower — Normal Steady Row</div>
-          <div class="ex-meta">Pull (Back · Lats · Biceps) · Legs · Core · Cardio</div>
-        </div>
-        <button class="check-btn" onclick="toggleDone(this)">✓ Done</button>
-      </div>
-      <div class="pills-row">
-        <div class="stat"><span>Time</span>45 min</div>
-        <div class="stat"><span>Damper</span>4–5</div>
-        <div class="stat"><span>Pace</span>Steady</div>
-      </div>
-      <ol class="steps">
-        <li>Normal steady pace for 45 minutes — sustainable enough to repeat daily without burning out.</li>
-        <li>Drive through the legs first, lean slightly back, then pull smoothly to your lower ribs.</li>
-        <li>Keep recovery relaxed (arms away → hinge forward → knees bend) for clean strokes throughout.</li>
-      </ol>
-    </article>
-
-    <article class="ex-card" data-day="b" data-id="pushups">
-      <div class="ex-top">
-        <div>
-          <div class="ex-title">2. Push-Ups</div>
-          <div class="ex-meta">Push — Chest · Front Shoulders · Triceps</div>
-        </div>
-        <button class="check-btn" onclick="toggleDone(this)">✓ Done</button>
-      </div>
-      <div class="pills-row">
-        <div class="stat"><span>Sets</span>4 sets close to failure</div>
-        <div class="stat"><span>Rest</span>90s</div>
-      </div>
-      <ol class="steps">
-        <li>Hands slightly wider than shoulders, body rigid in one straight line (glutes and abs braced).</li>
-        <li>Keep elbows tucked ~45° back (arrow shape, not flared straight out to the sides).</li>
-        <li>Lower with control until your chest nearly touches the floor, then press all the way up.</li>
-        <li><strong>Scaling:</strong> Too easy past ~20 clean reps? Elevate your feet on the couch (<strong>decline push-ups</strong>). Need fewer reps? Hands on the couch edge (<strong>incline</strong>).</li>
-      </ol>
-      <a class="yt-btn" href="https://www.youtube.com/watch?v=WDIpL0pjun0" target="_blank" rel="noopener">▶ Push-Up Form Check (YouTube)</a>
-    </article>
-  </section>
-
   <!-- DAY A: 45 MIN STEADY ROW -->
-  <section class="day-panel" id="day-a">
+  <section id="day-a">
     <div class="day-head">
       <div>
-        <h1>Day A — 45 min Steady Row</h1>
-        <p>Just your normal 45-minute Concept2 row — lets chest/triceps recover before tomorrow's push-ups.</p>
+        <h1>45 min Steady Row</h1>
+        <p>Your normal steady row. Mon and Thu after lifting, and Sun on its own.</p>
       </div>
       <div class="prog-chip" id="progA">0 / 1 done</div>
     </div>
@@ -211,7 +128,7 @@
     <article class="ex-card" data-day="a" data-id="row-a">
       <div class="ex-top">
         <div>
-          <div class="ex-title">1. Concept2 Rower — Normal Steady Row</div>
+          <div class="ex-title">Concept2 Rower</div>
           <div class="ex-meta">Pull (Back · Lats · Biceps) · Legs · Core · Cardio</div>
         </div>
         <button class="check-btn" onclick="toggleDone(this)">✓ Done</button>
@@ -227,10 +144,6 @@
       </ol>
     </article>
   </section>
-
-  <div class="note-box">
-    <strong>Simple Bridge Plan:</strong> <strong>45 min normal steady row every day</strong> + <strong>4 sets of Push-Ups every 2nd day</strong> until the PowerBlocks arrive, then tap <strong>Full Dumbbell Plan →</strong> top right.
-  </div>
 </div>
 
 <script>
@@ -239,7 +152,7 @@ var saved = {};
 try { saved = JSON.parse(localStorage.getItem(todayKey) || "{}"); } catch (e) {}
 
 function updateProgress() {
-  ["a", "b"].forEach(function(d) {
+  ["a"].forEach(function(d) {
     var cards = Array.from(document.querySelectorAll('.ex-card[data-day="' + d + '"]'));
     var done = cards.filter(function(c) { return c.classList.contains("done"); }).length;
     document.getElementById("prog" + d.toUpperCase()).textContent = done + " / " + cards.length + " done";
@@ -256,26 +169,10 @@ function toggleDone(btn) {
   updateProgress();
 }
 
-function setDay(dayId) {
-  var isA = dayId === "day-a";
-  document.getElementById("day-a").classList.toggle("active", isA);
-  document.getElementById("day-b").classList.toggle("active", !isA);
-  document.getElementById("tabA").className = "tab" + (isA ? " active-a" : "");
-  document.getElementById("tabB").className = "tab" + (!isA ? " active-b" : "");
-  if (history.replaceState) history.replaceState(null, "", "#" + dayId);
-  window.scrollTo({ top: 0, behavior: "instant" });
-}
-
 document.querySelectorAll(".ex-card").forEach(function(card) {
   if (saved[card.dataset.id]) card.classList.add("done");
 });
 updateProgress();
-
-var h = (location.hash || "").toLowerCase();
-setDay(h === "#day-a" ? "day-a" : "day-b");
-window.addEventListener("hashchange", function() {
-  setDay(location.hash.toLowerCase() === "#day-a" ? "day-a" : "day-b");
-});
 </script>
 </body>
 </html>
