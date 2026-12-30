@@ -163,6 +163,11 @@
   .cue strong { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 3px; color: var(--legs); }
   .cue.warn strong { color: var(--warn); }
 
+  .finder { background: var(--panel-2); border-radius: 10px; padding: 11px 13px; margin: 10px 0; font-size: 0.86rem; }
+  .finder h4 { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 8px; }
+  .finder-row { display: flex; align-items: center; gap: 8px; }
+  .finder select, .finder input { flex: 1; min-width: 0; font: inherit; font-size: 16px; color: inherit; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 9px 10px; }
+  .finder-out { margin-top: 9px; }
   .yt-row { display: flex; gap: 8px; flex-wrap: wrap; }
   .yt-btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -299,8 +304,8 @@
           <p>Lift smoothly (~1 second), then <strong>lower slowly (~2 seconds)</strong>. Don't let gravity drop the dumbbells — the slow lowering stretch is where half the muscle growth happens.</p>
         </div>
         <div class="term">
-          <h4>First Week</h4>
-          <p>Do every set, but go light: pick a weight you could lift about <strong>15 times</strong> and stop at 10. From the second week, go heavy enough that 8–12 is close to failure.</p>
+          <h4>First Session: Find Your Weights</h4>
+          <p>After warming up, make your first set of each exercise a test: do as many clean reps as you can and enter them on that exercise's page. It works out your weight. Rest 3 minutes, then do the other sets at the <strong>first-week weight</strong>, stopping at 10.</p>
         </div>
         <div class="term">
           <h4>Warm-Up (2 Minutes)</h4>
@@ -725,6 +730,87 @@ mainEl.addEventListener("touchend", function(e) {
     else step(-1);
   }
 }, { passive: true });
+
+// Weight finder. Each test set gives a one-rep max (Epley: load × (1 + reps / 30)),
+// which is turned back into the load for a target number of reps.
+// body: kg of bodyweight lifted as well as the dumbbells, estimated for 87 kg.
+// reps: the most reps the working weight should allow on a fresh set.
+const NOTCHES = [2.3, 3.4, 4.5, 6.8, 7.9, 9.1, 11.3, 12.5, 13.6, 15.9, 17, 18.1, 20.4, 21.5, 22.7];
+const LIFTS = [
+  { key: "bench", reps: 12, test: 11.3 },
+  { key: "ohp", reps: 12, test: 9.1 },
+  { key: "lateral", reps: 16, test: 4.5 },
+  { key: "tricep", reps: 15, test: 4.5, bells: 1 },
+  { key: "row", reps: 12, test: 13.6 },
+  { key: "reardelt", reps: 16, test: 4.5 },
+  { key: "curl", reps: 13, test: 6.8 },
+  { key: "split", reps: 12, test: 0, body: 65 },
+  { key: "rdl", reps: 12, test: 15.9 },
+  { key: "calf", reps: 16, test: 0, body: 87, bells: 1 }
+];
+const FIRST_WEEK_SPARE_REPS = 4;
+let tests = {};
+try { tests = JSON.parse(localStorage.getItem("strengthTests") || "{}"); } catch (e) {}
+
+function loadFor(lift, weight, done, target) {
+  const body = lift.body || 0, bells = lift.bells || 2;
+  // Without bodyweight in the sum, the number of dumbbells cancels out.
+  const n = body ? bells : 1;
+  return ((body + n * weight) * (1 + done / 30) / (1 + target / 30) - body) / n;
+}
+function notchBelow(lift, kg) {
+  const fits = NOTCHES.filter(function(n) { return n <= kg + 0.05; });
+  return fits.length ? fits[fits.length - 1] : (lift.body ? 0 : NOTCHES[0]);
+}
+function kgText(kg) { return kg ? kg + " kg" : "No weight"; }
+
+function finderResult(lift, weight, done) {
+  if (done < 5) return { msg: weight ? "Too heavy to judge. Rest 3 minutes, go lighter and test again." : "Hold on to something for balance and stay with no weight for now." };
+  if (done > lift.reps + 10 && weight < NOTCHES[NOTCHES.length - 1]) {
+    const up = NOTCHES.find(function(n) { return n > weight; });
+    const next = Math.max(up, notchBelow(lift, loadFor(lift, weight, lift.reps + 10, lift.reps)));
+    return { msg: "Too light to judge. Rest 3 minutes and test again with <strong>" + kgText(next) + "</strong>." };
+  }
+  return {
+    first: notchBelow(lift, loadFor(lift, weight, done, lift.reps + FIRST_WEEK_SPARE_REPS)),
+    after: notchBelow(lift, loadFor(lift, weight, done, lift.reps))
+  };
+}
+
+LIFTS.forEach(function(lift, i) {
+  const slide = slides[i + 2], metaRow = slide.querySelector(".meta-row");
+  const startVal = metaRow.lastElementChild.querySelector(".meta-val"), startText = startVal.textContent;
+  const each = (lift.bells || 2) === 2 ? " each" : "";
+  const box = document.createElement("div");
+  box.className = "finder";
+  box.innerHTML = '<h4>Find your weight · test set</h4><div class="finder-row"><select aria-label="Test weight"></select><span>×</span>' +
+    '<input type="number" inputmode="numeric" min="1" max="60" placeholder="reps" aria-label="Clean reps"></div><div class="finder-out"></div>';
+  metaRow.after(box);
+  const sel = box.querySelector("select"), inp = box.querySelector("input"), out = box.querySelector(".finder-out");
+  (lift.body ? [0] : []).concat(NOTCHES).forEach(function(n) { sel.add(new Option(kgText(n) + (n ? each : ""), n)); });
+  const saved = tests[lift.key];
+  sel.value = saved ? saved.weight : lift.test;
+  if (saved) inp.value = saved.done;
+
+  function show() {
+    const done = parseInt(inp.value, 10), weight = parseFloat(sel.value);
+    startVal.textContent = startText;
+    if (!done) { out.textContent = "Do as many clean reps as you can, then enter them."; return; }
+    const res = finderResult(lift, weight, done);
+    if (res.msg) { out.innerHTML = res.msg; return; }
+    out.innerHTML = "First week: <strong>" + kgText(res.first) + (res.first ? each : "") + "</strong><br>After that: <strong>" + kgText(res.after) + (res.after ? each : "") + "</strong>";
+    startVal.textContent = kgText(res.first);
+  }
+  function save() {
+    const done = parseInt(inp.value, 10);
+    if (done) tests[lift.key] = { weight: parseFloat(sel.value), done: done }; else delete tests[lift.key];
+    try { localStorage.setItem("strengthTests", JSON.stringify(tests)); } catch (e) {}
+    show();
+  }
+  sel.addEventListener("change", save);
+  inp.addEventListener("input", save);
+  show();
+});
 
 // Open at hash slide if bookmarked
 var m = location.hash.match(/^#slide-(\d+)$/);
