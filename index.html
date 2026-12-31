@@ -168,6 +168,8 @@
   .finder-row { display: flex; align-items: center; gap: 8px; }
   .finder select, .finder input { flex: 1; min-width: 0; font: inherit; font-size: 16px; color: inherit; background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 9px 10px; }
   .finder-out { margin-top: 9px; }
+  .finder-pin { color: var(--muted); font-size: 0.8rem; }
+  div.finder-pin { margin-top: 6px; }
   .yt-row { display: flex; gap: 8px; flex-wrap: wrap; }
   .yt-btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -628,6 +630,14 @@
             <li><strong>PowerBlock rules:</strong> Lift by the handle only, push the pin fully through both rails, close the auto lock after changing the small chrome weights, and set them down flat.</li>
             <li><strong>Tracking app:</strong> Download <strong>Hevy</strong> or <strong>Strong</strong> (free on Android) — log every set so you always know what weight/reps to beat next time.</li>
           </ul>
+          <table class="cheat">
+            <tr><th>Pin (kg per hand)</th><th>Small weights out</th><th>One in</th><th>Both in</th></tr>
+            <tr><td><strong>Handle only</strong></td><td>2.3</td><td>3.4</td><td>4.5</td></tr>
+            <tr><td><strong>Black</strong></td><td>6.8</td><td>7.9</td><td>9.1</td></tr>
+            <tr><td><strong>White</strong></td><td>11.3</td><td>12.5</td><td>13.6</td></tr>
+            <tr><td><strong>Purple</strong></td><td>15.9</td><td>17</td><td>18.1</td></tr>
+            <tr><td><strong>Green</strong></td><td>20.4</td><td>21.5</td><td>22.7</td></tr>
+          </table>
         </div>
       </div>
     </section>
@@ -763,6 +773,13 @@ function notchBelow(lift, kg) {
   return fits.length ? fits[fits.length - 1] : (lift.body ? 0 : NOTCHES[0]);
 }
 function kgText(kg) { return kg ? kg + " kg" : "No weight"; }
+// Each Elite EXP rail covers three notches: none, one or both of the small weights in the handle.
+function pinText(kg) {
+  const i = NOTCHES.indexOf(kg);
+  if (i < 0) return "";
+  return ["Handle only", "Pin at black", "Pin at white", "Pin at purple", "Pin at green"][Math.floor(i / 3)] +
+    ", " + ["both small weights out", "one small weight in", "both small weights in"][i % 3];
+}
 
 function finderResult(lift, weight, done) {
   if (done < 5) return { msg: weight ? "Too heavy to judge. Rest 3 minutes, go lighter and test again." : "Hold on to something for balance and stay with no weight for now." };
@@ -784,9 +801,9 @@ LIFTS.forEach(function(lift, i) {
   const box = document.createElement("div");
   box.className = "finder";
   box.innerHTML = '<h4>Find your weight · test set</h4><div class="finder-row"><select aria-label="Test weight"></select><span>×</span>' +
-    '<input type="number" inputmode="numeric" min="1" max="60" placeholder="reps" aria-label="Clean reps"></div><div class="finder-out"></div>';
+    '<input type="number" inputmode="numeric" min="1" max="60" placeholder="reps" aria-label="Clean reps"></div><div class="finder-pin"></div><div class="finder-out"></div>';
   metaRow.after(box);
-  const sel = box.querySelector("select"), inp = box.querySelector("input"), out = box.querySelector(".finder-out");
+  const sel = box.querySelector("select"), inp = box.querySelector("input"), out = box.querySelector(".finder-out"), pin = box.querySelector(".finder-pin");
   (lift.body ? [0] : []).concat(NOTCHES).forEach(function(n) { sel.add(new Option(kgText(n) + (n ? each : ""), n)); });
   const saved = tests[lift.key];
   sel.value = saved ? saved.weight : lift.test;
@@ -795,10 +812,12 @@ LIFTS.forEach(function(lift, i) {
   function show() {
     const done = parseInt(inp.value, 10), weight = parseFloat(sel.value);
     startVal.textContent = startText;
+    pin.textContent = pinText(weight);
     if (!done) { out.textContent = "Do as many clean reps as you can, then enter them."; return; }
     const res = finderResult(lift, weight, done);
     if (res.msg) { out.innerHTML = res.msg; return; }
-    out.innerHTML = "First week: <strong>" + kgText(res.first) + (res.first ? each : "") + "</strong><br>After that: <strong>" + kgText(res.after) + (res.after ? each : "") + "</strong>";
+    const line = function(kg) { return "<strong>" + kgText(kg) + (kg ? each : "") + "</strong>" + (kg ? ' <span class="finder-pin">' + pinText(kg) + "</span>" : ""); };
+    out.innerHTML = "First week: " + line(res.first) + "<br>After that: " + line(res.after);
     startVal.textContent = kgText(res.first);
   }
   function save() {
