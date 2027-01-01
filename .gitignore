@@ -1,0 +1,5 @@
+# The training log is private. The photos' references and originals are only needed to remake them.
+log.json
+log.json.new
+.pi/photos/
+__pycache__/
