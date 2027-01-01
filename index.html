@@ -122,6 +122,8 @@
   }
   .slide { display: none; width: 100%; max-width: 1120px; margin: auto 0; animation: fadeIn 0.18s ease; }
   .slide.active { display: block; }
+  /* Page ids match the address, so the browser scrolls to the page on load. This keeps the space above it. */
+  .slide { scroll-margin-top: 40px; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 
   .badge {
