@@ -11,7 +11,7 @@ Everything is in `index.html`, so that a browser never mixes an old script with 
 
 Six lifting days and three rows a week, for as much muscle as possible by the end of 2027: build from January to August, lean out from September to November.
 
-**One weight a day.** Nothing breaks a session up like changing the dumbbells halfway, least of all the small weights in the handles. So lifts are grouped by how strong people are at them, with [typical one-rep maxes](https://strengthlevel.com/strength-standards) as the guide, and lifts that need very light dumbbells are swapped for ones that don't:
+**One weight a day.** Nothing breaks a session up like changing the dumbbells halfway, least of all the small weights in the handles. So lifts are grouped by how strong people are at them, with [typical one-rep maxes](https://strengthlevel.com/strength-standards) and the weights lifted in the first week as the guide. That's why the wide row is on the leg day. Lifts that need very light dumbbells are swapped for ones that don't:
 
 | Instead of | Does | Why it fits |
 |---|---|---|
@@ -22,13 +22,14 @@ Six lifting days and three rows a week, for as much muscle as possible by the en
 
 The same weight then means different numbers of reps, which is fine: [light and heavy sets build the same muscle](https://www.mdpi.com/2075-4663/9/2/32) when they end close to failure.
 
-Within a day the order goes from one kind of strength to another (presses, then rows), so that one move of the pin is enough on a day that needs it. The bench changes at most once.
+Chest & Back needs two weights, one place of the pin apart: the rows come first, then the presses with the pin one place lighter. The bench changes at most once in a day.
 
 ## How it picks the weights
 
 - `weightsOn(day)` gives every lift of a day the same weight if it can. From last time's best set it predicts each lift's reps, and counts anything under 5 or over 20 as a misfit. The pin may move one place, once, if that helps a lot. The small weights never change within a day.
-- The day goes up one step when every lift would still get 8 reps.
-- The first set ever of a lift is as many reps as possible. Under 5 or over 25, the page changes the weight for the rest of it.
+- The day goes up by as much as one place of the pin when every lift would still get 8 reps.
+- Each lift has a starting weight (`start`): 13.6 kg for rows and legs, 9.1 kg for presses, raises and curls.
+- The first set ever of a lift is as many reps as possible. Under 6 or over 14 on the day's first lift, or under 5 or over 25 on a later one, the page changes the weight for the rest of it. Only the first lift may change the small weights.
 - + and - override all of that, and the lifts that follow use the same dumbbells.
 
 ## The rest timer
