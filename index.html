@@ -288,7 +288,7 @@
         </div>
         <div class="term">
           <h4>First time on an exercise</h4>
-          <p>Warm up, then do one test set of as many clean reps as you can, and enter it on that exercise's page to get your weight. Rest 3 minutes, then do your other sets at the <strong>first-week weight</strong>, stopping at 10 reps.</p>
+          <p>Warm up, then do your first set with as many clean reps as you can, and enter it on that exercise's page to get <strong>your weight</strong>. Rest 3 minutes, then do your other sets with it.</p>
         </div>
         <div class="term">
           <h4>Warm-up</h4>
@@ -588,7 +588,6 @@ const setsText = function(ex) { return ex.sets + " × " + ex.reps + (ex.each ? "
 // Weight finder. Each test set gives a one-rep max (Epley: load × (1 + reps / 30)),
 // which is turned back into the load for a target number of reps.
 const NOTCHES = [2.3, 3.4, 4.5, 6.8, 7.9, 9.1, 11.3, 12.5, 13.6, 15.9, 17, 18.1, 20.4, 21.5, 22.7];
-const FIRST_WEEK_SPARE_REPS = 4;
 let tests = {};
 try { tests = JSON.parse(localStorage.getItem("strengthTests") || "{}"); } catch (e) {}
 
@@ -617,10 +616,7 @@ function finderResult(find, weight, done) {
     const next = Math.max(up, notchBelow(find, loadFor(find, weight, find.reps + 10, find.reps)));
     return { msg: "Too light to judge. Rest 3 minutes and test again with <strong>" + kgText(next) + "</strong>." };
   }
-  return {
-    first: notchBelow(find, loadFor(find, weight, done, find.reps + FIRST_WEEK_SPARE_REPS)),
-    after: notchBelow(find, loadFor(find, weight, done, find.reps))
-  };
+  return { kg: notchBelow(find, loadFor(find, weight, done, find.reps)) };
 }
 
 // Adds the finder to an exercise page and returns a function that redraws it from the saved test,
@@ -643,9 +639,8 @@ function addFinder(page, key) {
     if (!done) { out.textContent = "Do as many clean reps as you can, then enter them."; return; }
     const res = finderResult(find, weight, done);
     if (res.msg) { out.innerHTML = res.msg; return; }
-    const line = function(kg) { return "<strong>" + kgText(kg) + (kg ? each : "") + "</strong>" + (kg ? ' <span class="finder-pin">' + pinText(kg) + "</span>" : ""); };
-    out.innerHTML = "First week: " + line(res.first) + "<br>After that: " + line(res.after);
-    startVal.textContent = kgText(res.first);
+    out.innerHTML = "Your weight: <strong>" + kgText(res.kg) + (res.kg ? each : "") + "</strong>" + (res.kg ? ' <span class="finder-pin">' + pinText(res.kg) + "</span>" : "");
+    startVal.textContent = kgText(res.kg);
   }
   function save() {
     const done = parseInt(inp.value, 10);
