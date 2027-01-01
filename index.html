@@ -222,7 +222,10 @@
     cursor: pointer; min-width: 112px; text-align: center;
     transition: background 0.15s, border-color 0.15s;
   }
-  .nav-btn:hover:not(:disabled) { background: #24314a; border-color: #4f6387; }
+  .rest-btn { background: #f8fafc; border-color: #f8fafc; color: #0b0f17; font-variant-numeric: tabular-nums; }
+  .rest-btn.running { background: #fbbf24; border-color: #fbbf24; }
+  .rest-btn[hidden] { display: none; }
+  .nav-btn:hover:not(:disabled):not(.rest-btn) { background: #24314a; border-color: #4f6387; }
   .nav-btn:active:not(:disabled) { background: #2d3e5e; }
   .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
   .hint { font-size: 0.78rem; color: var(--muted); text-align: center; }
@@ -380,6 +383,7 @@
       <span class="hint-desktop">Use <strong>← / →</strong> to change page</span>
       <span class="hint-mobile">Swipe left / right</span>
     </div>
+    <button class="nav-btn rest-btn" id="restBtn" hidden></button>
     <button class="nav-btn" id="nextBtn">Next →</button>
   </footer>
 </div>
@@ -409,7 +413,7 @@
 const EXERCISES = {
   incline: {
     name: "Incline Dumbbell Press", muscles: "Upper Chest · Front Shoulders · Triceps", main: "Chest",
-    sets: 4, reps: "8–12", rest: "2 min", start: "7–9 kg/hand", find: { reps: 11, test: 9.1 },
+    sets: 4, reps: "8–12", rest: "2 min", restSec: 120, start: "7–9 kg/hand", find: { reps: 11, test: 9.1 },
     videos: [["Watch form demo", "8iPEnn-ltC8"]],
     steps: [
       "Set the bench to about 30°. That's a gentle slope, closer to flat than to halfway up.",
@@ -422,7 +426,7 @@ const EXERCISES = {
   },
   bench: {
     name: "Flat Dumbbell Press", muscles: "Chest · Front Shoulders · Triceps", main: "Chest",
-    sets: 4, reps: "8–12", rest: "2 min", start: "8–11 kg/hand", find: { reps: 11, test: 9.1 },
+    sets: 4, reps: "8–12", rest: "2 min", restSec: 120, start: "8–11 kg/hand", find: { reps: 11, test: 9.1 },
     videos: [["Watch form demo", "pKZMNVbfUzQ"]],
     steps: [
       "Lower the bench to flat. Sit down with the dumbbells standing on your thighs, then lie back and bring them to your chest. Keep your feet flat on the ground.",
@@ -435,7 +439,7 @@ const EXERCISES = {
   },
   ohp: {
     name: "Dumbbell Overhead Press", muscles: "Front Shoulders · Triceps", main: "Front shoulders",
-    sets: 3, reps: "8–12", rest: "90 s", start: "7–9 kg/hand", find: { reps: 11, test: 6.8 },
+    sets: 3, reps: "8–12", rest: "90 s", restSec: 90, start: "7–9 kg/hand", find: { reps: 11, test: 6.8 },
     videos: [["Watch form demo", "C0We_bEyxlM"]],
     steps: [
       "Sit upright on the bench, or stand with your abs tight. Hold the dumbbells at ear height with your palms facing forward.",
@@ -448,7 +452,7 @@ const EXERCISES = {
   },
   lateral: {
     name: "Dumbbell Lateral Raises", muscles: "Side Shoulders (what makes you look broad)", main: "Side shoulders",
-    sets: 4, reps: "12–20", rest: "60 s", start: "3–5 kg/hand", find: { reps: 16, test: 4.5 },
+    sets: 4, reps: "12–20", rest: "60 s", restSec: 60, start: "3–5 kg/hand", find: { reps: 16, test: 4.5 },
     videos: [["Watch form demo", "XPPfnSEATJA"]],
     steps: [
       "Stand tall holding light dumbbells at your sides, with a slight bend in your elbows.",
@@ -461,7 +465,7 @@ const EXERCISES = {
   },
   tricep: {
     name: "One-Arm Overhead Triceps Extension", muscles: "Triceps (two thirds of your upper arm)", main: "Triceps",
-    sets: 4, reps: "10–15", each: "arm", rest: "30 s after both arms", start: "3–6 kg", find: { reps: 13, test: 4.5, bells: 1 },
+    sets: 4, reps: "10–15", each: "arm", rest: "30 s after both arms", restSec: 30, start: "3–6 kg", find: { reps: 13, test: 4.5, bells: 1 },
     videos: [["Watch form demo", "jTQWYdWLvys"]],
     steps: [
       "Stand or sit upright holding one dumbbell by the handle, with that arm straight overhead.",
@@ -474,7 +478,7 @@ const EXERCISES = {
   },
   csrow: {
     name: "Chest-Supported Row", muscles: "Upper & Middle Back · Rear Shoulders · Biceps", main: "Back",
-    sets: 4, reps: "8–12", rest: "2 min", start: "9–13 kg/hand", find: { reps: 11, test: 11.3 },
+    sets: 4, reps: "8–12", rest: "2 min", restSec: 120, start: "9–13 kg/hand", find: { reps: 11, test: 11.3 },
     videos: [["Watch form demo", "H75im9fAUMc"]],
     steps: [
       "Set the bench to about 45° and lie face-down on it, with your chest near the top and your feet on the ground.",
@@ -487,7 +491,7 @@ const EXERCISES = {
   },
   onerow: {
     name: "One-Arm Row", muscles: "Lats (the sides of your back) · Biceps", main: "Back",
-    sets: 4, reps: "8–12", each: "arm", rest: "60 s after both arms", start: "11–16 kg", find: { reps: 11, test: 13.6, bells: 1 },
+    sets: 4, reps: "8–12", each: "arm", rest: "60 s after both arms", restSec: 60, start: "11–16 kg", find: { reps: 11, test: 13.6, bells: 1 },
     videos: [["Watch form demo", "pYcpY20QaE8"]],
     steps: [
       "Put one hand on the bench and stagger your feet, with your back flat and close to level with the floor.",
@@ -500,7 +504,7 @@ const EXERCISES = {
   },
   reardelt: {
     name: "Rear Delt Flyes", muscles: "Rear Shoulders · Upper Back", main: "Rear shoulders",
-    sets: 4, reps: "12–20", rest: "60 s", start: "2–5 kg/hand", find: { reps: 16, test: 4.5 },
+    sets: 4, reps: "12–20", rest: "60 s", restSec: 60, start: "2–5 kg/hand", find: { reps: 16, test: 4.5 },
     videos: [["Watch form demo", "lPt0GqwaqEw"]],
     steps: [
       "Lie face-down on the bench at about 45°, as for the chest-supported row. Or lean forward from your hips with a flat back.",
@@ -513,7 +517,7 @@ const EXERCISES = {
   },
   curl: {
     name: "Dumbbell Curls", muscles: "Biceps · Forearms", main: "Biceps",
-    sets: 5, reps: "8–12", rest: "60–90 s", start: "5–8 kg/hand", find: { reps: 11, test: 6.8 },
+    sets: 5, reps: "8–12", rest: "60–90 s", restSec: 90, start: "5–8 kg/hand", find: { reps: 11, test: 6.8 },
     videos: [["Regular curl demo", "oNrWBzAYu8E"], ["Hammer curl demo", "8XLxfXROrTo"]],
     steps: [
       "On Tuesdays, keep your palms facing up. On Fridays, keep your thumbs up, as if you're holding hammers.",
@@ -526,7 +530,7 @@ const EXERCISES = {
   },
   split: {
     name: "Bulgarian Split Squats", muscles: "Quads · Glutes", main: "Quads & glutes",
-    sets: 4, reps: "8–12", each: "leg", rest: "90 s after both legs", start: "No weight → 12 kg", find: { reps: 11, test: 0, body: 65 },
+    sets: 4, reps: "8–12", each: "leg", rest: "90 s after both legs", restSec: 90, start: "No weight → 12 kg", find: { reps: 11, test: 0, body: 65 },
     videos: [["Watch form demo", "HPg2C2QZmgU"]],
     steps: [
       "Stand about 60 cm in front of your bench or couch, facing away from it, with the dumbbells at your sides.",
@@ -539,7 +543,7 @@ const EXERCISES = {
   },
   rdl: {
     name: "Dumbbell Romanian Deadlifts", muscles: "Hamstrings · Glutes · Lower Back", main: "Hamstrings & glutes",
-    sets: 4, reps: "8–12", rest: "2 min", start: "12–16 kg/hand", find: { reps: 11, test: 15.9 },
+    sets: 4, reps: "8–12", rest: "2 min", restSec: 120, start: "12–16 kg/hand", find: { reps: 11, test: 15.9 },
     videos: [["Watch form demo", "V8Hdl1FiNt4"]],
     steps: [
       "Stand with your feet hip-width apart, the dumbbells in front of your thighs and your knees slightly bent.",
@@ -552,7 +556,7 @@ const EXERCISES = {
   },
   calf: {
     name: "Single-Leg Calf Raises", muscles: "Calves", main: "Calves",
-    sets: 3, reps: "10–15", each: "leg", rest: "30 s after both legs", start: "No weight → 12 kg", find: { reps: 14, test: 0, body: 87, bells: 1 },
+    sets: 3, reps: "10–15", each: "leg", rest: "30 s after both legs", restSec: 30, start: "No weight → 12 kg", find: { reps: 14, test: 0, body: 87, bells: 1 },
     videos: [["Watch form demo", "2tkZ-DJY6Fg"]],
     steps: [
       "Stand with the ball of one foot on a step or a thick hardcover book. Hold a wall lightly with one hand for balance.",
@@ -565,7 +569,7 @@ const EXERCISES = {
   },
   crunch: {
     name: "Bench Reverse Crunch", muscles: "Abs", main: "Abs",
-    sets: 3, reps: "10–20", rest: "60 s", start: "No weight",
+    sets: 3, reps: "10–20", rest: "60 s", restSec: 60, start: "No weight",
     videos: [["Watch form demo", "vCPewsVmhz8"]],
     steps: [
       "Lie on the flat bench and hold the edge behind your head with both hands.",
@@ -742,7 +746,64 @@ function show(i) {
   });
   document.querySelector("main").scrollTop = 0;
   history.replaceState(null, "", "#" + page.id);
+  drawRest();
 }
+// Rest timer. Android only keeps a page going behind other apps while it plays a sound of more than 5 seconds,
+// so the whole rest is one recording: a hum too low and quiet to hear, then the beep.
+const restBtn = document.getElementById("restBtn");
+let rest = null;
+function restSound(seconds) {
+  const rate = 8000, count = Math.round((seconds + 1.2) * rate), view = new DataView(new ArrayBuffer(44 + count * 2));
+  const word = function(at, text) { for (let i = 0; i < 4; i++) view.setUint8(at + i, text.charCodeAt(i)); };
+  word(0, "RIFF"); view.setUint32(4, 36 + count * 2, true); word(8, "WAVE"); word(12, "fmt ");
+  view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
+  view.setUint32(24, rate, true); view.setUint32(28, rate * 2, true); view.setUint16(32, 2, true); view.setUint16(34, 16, true);
+  word(36, "data"); view.setUint32(40, count * 2, true);
+  for (let i = 0; i < count; i++) {
+    const t = i / rate, b = t - seconds;
+    const level = b < 0 ? 0.002 * Math.sin(2 * Math.PI * 25 * t)
+      : Math.min(1, b / 0.01) * Math.exp(-3 * b) * (0.7 * Math.sin(2 * Math.PI * 880 * b) + 0.25 * Math.sin(2 * Math.PI * 1760 * b));
+    view.setInt16(44 + i * 2, level * 32767, true);
+  }
+  return URL.createObjectURL(new Blob([view], { type: "audio/wav" }));
+}
+function restTime(seconds) { return Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0"); }
+function restEx() { return EXERCISES[slides[cur].id.split("-")[1]]; }
+function drawRest() {
+  const ex = restEx();
+  restBtn.hidden = !rest && !ex;
+  restBtn.classList.toggle("running", !!rest);
+  if (rest) restBtn.textContent = restTime(Math.max(0, Math.ceil((rest.ends - Date.now()) / 1000))) + " · Stop";
+  else if (ex) restBtn.textContent = "Rest " + restTime(ex.restSec);
+}
+function stopRest() {
+  if (!rest) return;
+  clearInterval(rest.tick);
+  rest.sound.onpause = null;
+  rest.sound.pause();
+  URL.revokeObjectURL(rest.sound.src);
+  rest = null;
+  drawRest();
+}
+function startRest(ex) {
+  const sound = new Audio(restSound(ex.restSec)), ends = Date.now() + ex.restSec * 1000;
+  let missed = false;
+  // Another app's sound pauses ours, so the beep has to be played by hand when the time comes.
+  sound.onpause = function() { missed = !sound.ended; };
+  rest = { sound: sound, ends: ends, tick: setInterval(function() {
+    drawRest();
+    if (Date.now() < ends) return;
+    if (missed) { new Audio(restSound(0)).play(); missed = false; }
+    if (navigator.vibrate) navigator.vibrate(300);
+    clearInterval(rest.tick);
+    setTimeout(stopRest, 1200);
+  }, 250) };
+  sound.play().catch(function() { missed = true; });
+  if (navigator.mediaSession) navigator.mediaSession.metadata = new MediaMetadata({ title: "Rest " + restTime(ex.restSec), artist: ex.name });
+  drawRest();
+}
+restBtn.onclick = function() { if (rest) stopRest(); else startRest(restEx()); };
+
 // Opens a page by its id, or the first page of a section.
 function goTo(id) {
   const exact = slides.findIndex(function(s) { return s.id === id; });
