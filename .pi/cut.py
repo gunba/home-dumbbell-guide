@@ -11,7 +11,7 @@ OUT = Path(sys.argv[1]); OUT.mkdir(parents=True, exist_ok=True)
 # The part that stays still, as left, top, right, bottom fractions of each half.
 STILL = {"incline": (0, .55, 1, 1), "csrow": (0, .62, .55, 1), "bench": (0, .6, 1, 1), "onerow": (0, .6, 1, 1),
          "wide": (.2, .6, .8, 1), "close": (0, .55, 1, 1), "raise": (.2, .75, .8, 1), "curl": (.2, .7, .8, 1), "hammer": (.2, .7, .8, 1),
-         "split": (0, .85, 1, 1), "rdl": (.2, .85, .8, 1), "ohp": (.2, .75, .8, 1), "calf": (.3, .8, 1, 1), "crunch": (0, .65, 1, 1), "row": (.55, .3, 1, 1)}
+         "squat": (0, .65, .38, 1), "ohp": (.2, .75, .8, 1), "row": (.55, .3, 1, 1)}
 REACH = 60
 
 def grey(img): return np.asarray(img.convert("L"), dtype=np.float32)

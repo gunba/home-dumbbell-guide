@@ -160,6 +160,7 @@
   .amounts { display: grid; grid-template-columns: auto 1fr auto; gap: 7px 12px; align-items: center; }
   .amounts i { height: 12px; border-radius: 4px; background: var(--accent); width: var(--n); }
   .amounts b { font: 700 1.2rem/1 Sign, sans-serif; text-align: right; }
+  .amounts + p { margin-top: 12px; }
   .blocks { width: 100%; border-collapse: collapse; text-align: center; font: 700 1.35rem/1 Sign, sans-serif; }
   .blocks th { font: 600 .84rem/1.3 system-ui, sans-serif; color: var(--muted); padding: 0 4px 8px; }
   .blocks td { padding: 9px 4px; border-top: 1px solid var(--line); }
@@ -211,32 +212,23 @@
 // start is the weight for the first day. fail marks the small lifts, whose last set goes on until no more reps come. bells is how many dumbbells are held (2 unless given),
 // and body is the kg of bodyweight lifted as well, for an average man.
 const LIFTS = {
-  csrow: {
-    name: "Chest-Supported Row", muscles: "Upper and middle back, rear shoulders, biceps", main: ["Back"], start: 13.6, sets: 4, rest: 120, bench: 45,
-    poses: ["Arms hanging", "Shoulder blades squeezed"], video: "H75im9fAUMc",
-    steps: ["Set the bench to about 45° and lie face-down on it, with your chest near the top and your feet on the ground.",
-      "Let the dumbbells hang straight down, palms facing each other, until your shoulder blades spread apart.",
-      "Row them up with your elbows angled out from your sides, and squeeze your shoulder blades together for a second.",
-      "Lower for 2 seconds until your arms are straight."],
-    feel: "the middle of your upper back squeezing, with no strain on your lower back.", avoid: "lifting your chest off the bench to swing the weight up."
-  },
-  onerow: {
-    name: "One-Arm Row", muscles: "Lats (the sides of your back), biceps", main: ["Back"], start: 13.6, sets: 4, each: "arm", rest: 60, bells: 1,
-    poses: ["Full stretch", "Hand beside your hip"], video: "pYcpY20QaE8",
-    steps: ["Put one hand on the seat of the bench and stagger your feet, with your back flat and close to level with the floor.",
-      "Let the dumbbell hang straight down from your shoulder for a full stretch.",
-      "Pull it back towards your hip, keeping your elbow close to your side.",
-      "Lower for 2 seconds. Finish all the reps, then swap sides."],
-    feel: "the side of your back pulling, from your armpit down to your waist.", avoid: "pulling up towards your chest, or twisting your body to lift the weight."
-  },
   incline: {
     name: "Incline Press", muscles: "Upper chest, front shoulders, triceps", main: ["Chest"], start: 9.1, sets: 4, rest: 120, bench: 45,
     poses: ["Hands beside your upper chest", "Arms almost straight"], video: "8iPEnn-ltC8",
-    steps: ["Leave the bench at about 45°, or lower it by one notch.",
+    steps: ["Set the bench to about 45°, or one notch lower.",
       "Sit with the dumbbells standing on your thighs, then lean back and bring them up beside your upper chest. Keep your feet flat on the ground.",
       "Press them up until your arms are almost straight, with your elbows about 45° from your body.",
       "Lower for 2 seconds until you feel a stretch across your chest."],
     feel: "a stretch and squeeze high on your chest, just below your collarbones.", avoid: "setting the bench steeper than that. Your shoulders take over."
+  },
+  wide: {
+    name: "Wide Row", muscles: "Back and sides of your shoulders, upper back", main: ["Rear shoulders", "Side shoulders"], start: 9.1, sets: 4, rest: 90, bench: 45,
+    poses: ["Arms hanging", "Elbows level with your shoulders"], video: "syG-Xxkol3o",
+    steps: ["Leave the bench as it is and lie face-down on it, with your chest near the top and your feet on the ground.",
+      "Let the dumbbells hang straight down, with your palms facing your feet.",
+      "Pull your elbows straight out to the sides until they're level with your shoulders. Your forearms keep pointing at the floor.",
+      "Hold for a second, then lower for 2 seconds."],
+    feel: "the back and the outside of your shoulders, and your shoulder blades coming together.", avoid: "letting your elbows drop towards your ribs. That turns it into an ordinary row."
   },
   bench: {
     name: "Bench Press", muscles: "Chest, front shoulders, triceps", main: ["Chest"], start: 9.1, sets: 4, rest: 120, bench: 0,
@@ -288,49 +280,32 @@ const LIFTS = {
       "Lower for 2 seconds until your arms are straight."],
     feel: "the outside of your upper arms and the top of your forearms.", avoid: "leaning back or swinging to get the weight up."
   },
-  wide: {
-    name: "Wide Row", muscles: "Back and sides of your shoulders, upper back", main: ["Rear shoulders", "Side shoulders"], start: 13.6, sets: 4, rest: 90, bench: 45,
-    poses: ["Arms hanging", "Elbows level with your shoulders"], video: "syG-Xxkol3o",
+  csrow: {
+    name: "Chest-Supported Row", muscles: "Upper and middle back, rear shoulders, biceps", main: ["Back"], start: 13.6, sets: 4, rest: 120, bench: 45,
+    poses: ["Arms hanging", "Shoulder blades squeezed"], video: "H75im9fAUMc",
     steps: ["Set the bench to about 45° and lie face-down on it, with your chest near the top and your feet on the ground.",
-      "Let the dumbbells hang straight down, with your palms facing your feet.",
-      "Pull your elbows straight out to the sides until they're level with your shoulders. Your forearms keep pointing at the floor.",
-      "Hold for a second, then lower for 2 seconds."],
-    feel: "the back and the outside of your shoulders, and your shoulder blades coming together.", avoid: "letting your elbows drop towards your ribs. That turns it into an ordinary row."
+      "Let the dumbbells hang straight down, palms facing each other, until your shoulder blades spread apart.",
+      "Row them up with your elbows angled out from your sides, and squeeze your shoulder blades together for a second.",
+      "Lower for 2 seconds until your arms are straight."],
+    feel: "the middle of your upper back squeezing, with no strain on your lower back.", avoid: "lifting your chest off the bench to swing the weight up."
   },
-  split: {
-    name: "Split Squat", muscles: "Quads, glutes", main: ["Quads and glutes"], start: 13.6, sets: 4, each: "leg", rest: 90, body: 60,
-    poses: ["Standing tall", "Back knee just above the floor"], video: "SX7BtPh_pL0",
-    steps: ["Hold the dumbbells at your sides and take one long step forward. Both feet stay in place for the whole set, hip-width apart.",
-      "Keep your back heel up and your body upright.",
-      "Lower straight down for 2 seconds, until your back knee is just above the floor.",
-      "Push through your front foot to stand up. Finish all the reps, then swap legs."],
-    feel: "the thigh and glute of your front leg working hard.", avoid: "pushing off your back foot, or letting your front heel lift."
+  onerow: {
+    name: "One-Arm Row", muscles: "Lats (the sides of your back), biceps", main: ["Back"], start: 13.6, sets: 4, each: "arm", rest: 60, bells: 1,
+    poses: ["Full stretch", "Hand beside your hip"], video: "pYcpY20QaE8",
+    steps: ["Put one hand on the seat of the bench and stagger your feet, with your back flat and close to level with the floor.",
+      "Let the dumbbell hang straight down from your shoulder for a full stretch.",
+      "Pull it back towards your hip, keeping your elbow close to your side.",
+      "Lower for 2 seconds. Finish all the reps, then swap sides."],
+    feel: "the side of your back pulling, from your armpit down to your waist.", avoid: "pulling up towards your chest, or twisting your body to lift the weight."
   },
-  rdl: {
-    name: "Staggered Deadlift", muscles: "Hamstrings and glutes, one leg at a time", main: ["Hamstrings and glutes"], start: 13.6, sets: 4, each: "leg", rest: 90, body: 40,
-    poses: ["Standing tall", "Hips pushed back"], video: "Th4QdA2BOyg",
-    steps: ["Stand with the dumbbells in front of your thighs. Slide one foot half a step back, onto its toes. It's only there for balance.",
-      "Keep your back flat and push your hips straight back, as if you're closing a car door with them.",
-      "Let the dumbbells slide down your front leg until you feel a strong stretch in the hamstring, usually around mid-shin.",
-      "Drive your hips forward to stand up. Finish all the reps, then swap legs."],
-    feel: "a deep stretch down the back of your front thigh.", avoid: "squatting down, or rounding your lower back to get lower. Stop when your hips stop moving back."
-  },
-  calf: {
-    name: "Calf Raise", muscles: "Calves, one at a time", main: ["Calves"], start: 13.6, sets: 3, each: "leg", rest: 30, fail: true, body: 85, bells: 1,
-    poses: ["Heel below the step", "High on your toes"], video: "2tkZ-DJY6Fg",
-    steps: ["Stand with the ball of one foot on a step or a thick hardcover book. Hold a wall lightly for balance, and a dumbbell in your other hand.",
-      "Let your heel sink as far below the edge as it goes, and hold that stretch for a second.",
-      "Push up as high as you can, pause for a second and lower slowly. Finish all the reps, then swap legs."],
-    feel: "a burn and a deep stretch in the back of your lower leg.", avoid: "bouncing. Pause at the bottom of every rep."
-  },
-  crunch: {
-    name: "Reverse Crunch", muscles: "Abs", main: ["Abs"], sets: 3, rest: 60, bench: 0, body: 20, bells: 0,
-    poses: ["Knees over your hips", "Hips off the bench"], video: "vCPewsVmhz8",
-    steps: ["Lie on the flat bench and hold the edge behind your head with both hands.",
-      "Bring your knees up over your hips, bent at a right angle.",
-      "Curl your hips up off the bench, so that your knees come towards your chest.",
-      "Lower for 2 seconds until your hips touch. When 20 reps gets easy, straighten your legs more."],
-    feel: "your abs squeezing hard as your hips lift.", avoid: "swinging your legs. If your hips stay on the bench, your abs aren't doing the work."
+  squat: {
+    name: "Squat to Bench", muscles: "Quads, glutes", main: ["Quads and glutes"], start: 13.6, sets: 3, rest: 90, bench: 0, body: 75,
+    poses: ["Standing tall", "Just touching the bench"], video: "GDBbonl725s",
+    steps: ["Lower the bench to flat. Stand just in front of the seat end, facing away from it, with the dumbbells at your sides and your feet hip-width apart.",
+      "Sit back and down for 3 seconds, with your chest up, until you just touch the bench.",
+      "Stay tight for a second. Don't let the bench take your weight.",
+      "Push through your whole foot to stand up straight. If you can't get up, just sit down."],
+    feel: "the front of your thighs and your glutes.", avoid: "dropping onto the bench, or rocking forward to get up."
   }
 };
 // What isn't lifting. Each is one thing to enter.
@@ -343,14 +318,14 @@ const OTHERS = {
   },
   weigh: { name: "Weigh In", muscles: "First thing, before you eat or drink" }
 };
-// The lifts of a session suit one weight, or two that are one place of the pin apart, with the lifts for each together.
+// The lifts of a session are about equally strong, so that one weight suits them all.
 const SESSIONS = {
-  chest: { name: "Chest & Back", short: "Chest", list: ["csrow", "onerow", "incline", "bench", "row"] },
-  arms: { name: "Shoulders & Arms", short: "Arms", list: ["ohp", "close", "raise", "curl"] },
-  legs: { name: "Legs", short: "Legs", list: ["wide", "split", "rdl", "calf", "crunch"] },
+  chest: { name: "Chest & Shoulders", short: "Chest", list: ["incline", "wide", "bench", "row"] },
+  arms: { name: "Shoulders & Arms", short: "Arms", list: ["ohp", "close", "raise", "curl", "row"] },
+  back: { name: "Back & Squats", short: "Back", list: ["csrow", "onerow", "squat", "row"] },
   row: { name: "Row", short: "Row", list: ["weigh", "row"] }
 };
-const WEEK = ["row", "chest", "arms", "legs", "chest", "arms", "legs"]; // From Sunday, as getDay counts.
+const WEEK = ["row", "chest", "arms", "back", "chest", "arms", "back"]; // From Sunday, as getDay counts.
 // The year, from the month that each stage starts in. gain is how many kg the scales should move in 4 weeks, from and to.
 const STAGES = [
   { name: "Build", from: 0, gain: [0.5, 2], facts: [["Up 1 kg", "a month on the scales"], ["300 more", "calories a day than keeps your weight steady"], ["170 g", "of protein a day"], ["5 g", "of creatine a day"]] },
@@ -359,7 +334,7 @@ const STAGES = [
 ];
 const RULES = [
   ["One weight a day", "Set the dumbbells before you start. The most that changes after that is one move of the pin. Once you'd get 8 reps of everything with more weight, this page moves the day up."],
-  ["Stop 1 rep short", "End a set when you could do only 1 more clean rep. On the last set of raises, curls and calf raises, keep going until you can't do another."],
+  ["Stop 1 rep short", "End a set when you could do only 1 more clean rep. On the last set of raises and curls, keep going until you can't do another."],
   ["Lower for 2 seconds", "Go all the way down into the stretch. Don't let the weight drop."],
   ["Don't worry about the number of reps", "Anything from 6 to 23 builds the same muscle, as long as you end up 1 rep short."],
   ["If a lift gets weaker twice in a row", "Do one set less of everything for a week and eat more. Then go back to the full numbers."],
@@ -430,7 +405,6 @@ const strength = (ex, [kg, reps]) => load(ex, kg) * (1 + reps / 30);
 const repsWith = (ex, max, kg) => 30 * (max / load(ex, kg) - 1);
 
 const setsOn = (d, name) => log[d]?.[name] ?? [];
-const usesBells = name => LIFTS[name] && LIFTS[name].bells !== 0;
 // A lift's last session before a day: its sets, the weight of most of them (the heavier one in a tie), and how strong the best one was.
 function lastTime(name, before) {
   const d = Object.keys(log).filter(d => d < before && setsOn(d, name).length).sort().pop();
@@ -458,7 +432,7 @@ let picked = {}; // Weights that were changed with + and -, or after a first set
 // The weight of each lift on a day. One that has been started keeps its own, and the others follow from it.
 // From one session to the next, the first lift goes up three steps at most, and down one.
 function weightsOn(d) {
-  const names = itemsOn(d).filter(usesBells), weights = {};
+  const names = itemsOn(d).filter(name => LIFTS[name]), weights = {};
   let at;
   names.forEach((name, n) => {
     const own = picked[d + name] ?? setsOn(d, name).at(-1)?.[0];
@@ -565,7 +539,7 @@ function tick() {
 
 // ---- What the buttons do ----
 function done(reps) {
-  const ex = LIFTS[key], sets = [...setsOn(day, key)], kg = usesBells(key) ? weightsOn(day)[key] : 0, set = [kg, reps];
+  const ex = LIFTS[key], sets = [...setsOn(day, key)], kg = weightsOn(day)[key], set = [kg, reps];
   if (edit !== null) {
     sets[edit] = [sets[edit][0], reps];
     edit = null; put(day, key, sets); return draw();
@@ -574,7 +548,7 @@ function done(reps) {
   sets.push(set);
   delete picked[day + key];
   note = "";
-  if (firstEver && usesBells(key) && (firstLift ? reps < 6 || reps > 14 : reps < 5 || reps > 25)) {
+  if (firstEver && (firstLift ? reps < 6 || reps > 14 : reps < 5 || reps > 25)) {
     const better = fit(ex, set, firstLift);
     if (better !== kg) { picked[day + key] = better; note = "That's " + (better > kg ? "light" : "heavy") + " for you. Change to " + better + " kg: " + pinText(better).toLowerCase() + "."; }
   }
@@ -588,7 +562,7 @@ function done(reps) {
 // What to change between two lifts, which is nothing where it can be helped.
 function handover(next) {
   const names = itemsOn(day), before = names.slice(0, names.indexOf(next)), weights = weightsOn(day);
-  const kg = weights[next], held = weights[before.findLast(usesBells)], { bench } = LIFTS[next] ?? {}, was = before.map(name => LIFTS[name]?.bench).findLast(slope => slope !== undefined);
+  const kg = weights[next], held = weights[before.findLast(name => LIFTS[name])], { bench } = LIFTS[next] ?? {}, was = before.map(name => LIFTS[name]?.bench).findLast(slope => slope !== undefined);
   return [kg && kg !== held ? "Change to " + kg + " kg: " + pinText(kg).toLowerCase() + "." : kg ? "Same dumbbells." : "",
     bench === undefined || bench === was ? "" : bench ? "Raise the bench to about " + bench + "°." : "Lower the bench to flat."].filter(Boolean).join(" ");
 }
@@ -599,7 +573,13 @@ const DO = {
   how: el => how(el.dataset.key ?? key),
   close: () => sheet.close(),
   reps: el => done(Number(el.dataset.n)),
-  kg: el => { picked[day + key] = NOTCHES[NOTCHES.indexOf(weightsOn(day)[key]) + Number(el.dataset.n)]; draw(); },
+  // The weight of the next set, or of the one that's being changed.
+  kg: el => {
+    const step = kg => NOTCHES[NOTCHES.indexOf(kg) + Number(el.dataset.n)];
+    if (edit === null) picked[day + key] = step(weightsOn(day)[key]);
+    else put(day, key, setsOn(day, key).map((set, i) => i === edit ? [step(set[0]), set[1]] : set));
+    draw();
+  },
   edit: el => { const i = Number(el.dataset.n); edit = edit === i ? null : i; draw(); },
   drop: () => { put(day, key, setsOn(day, key).filter((_, i) => i !== edit)); edit = null; draw(); },
   rest: () => { startRest(LIFTS[key].rest); draw(); },
@@ -694,11 +674,11 @@ function drawToday() {
     return '<div class="hint"><span>You missed ' + SESSIONS[name].name + '.</span><button class="side" data-do="session" data-name="' + name + '">Do it today</button></div>';
   }
   function bells() {
-    const [one, ...others] = names.filter(usesBells), kg = weights[one], other = others.find(name => weights[name] !== kg);
+    const [one, ...others] = lifts, kg = weights[one], other = others.find(name => weights[name] !== kg);
     return '<div class="bells"><b class="sign">' + kg + "<small>kg</small></b><p>" + pinText(kg) + '<span class="muted">' + (other ? "Then " + weights[other] + " kg from " + LIFTS[other].name : "For everything today") + "</span></p></div>";
   }
   function item(name) {
-    const ex = things(name), sets = setsOn(day, name), over = finished(day, name), goal = LIFTS[name] && aim(name, day, weights[name] ?? 0);
+    const ex = things(name), sets = setsOn(day, name), over = finished(day, name), goal = LIFTS[name] && aim(name, day, weights[name]);
     let text = LIFTS[name] ? ex.sets + " sets" + (ex.each ? ", each " + ex.each : "") : ex.muscles, right = goal ? repsText(goal) + "<small>reps</small>" : "";
     if (sets.length) text = sets.map(set => repsText(set[1])).join(", ") + " reps";
     if (name === "weigh" && over) text = log[day].weigh + " kg";
@@ -711,7 +691,7 @@ function drawToday() {
     if (rest && view !== "lift" && !wide.matches) return '<button class="main" data-do="open" data-key="' + rest.key + '">Rest <span data-left></span></button>';
     if (day !== here) return (day > here || !started ? '<button class="main" data-do="session" data-name="' + sessionOn(day) + '">Do this one today</button>' : "") + back;
     if (all) {
-      const again = lifts.length && [1, 2, 3, 4, 5, 6, 7].map(n => plus(day, n)).find(d => sessionOn(d) === sessionOn(day)), one = names.find(usesBells), next = again && weightsOn(again)[one];
+      const again = lifts.length && [1, 2, 3, 4, 5, 6, 7].map(n => plus(day, n)).find(d => sessionOn(d) === sessionOn(day)), [one] = lifts, next = again && weightsOn(again)[one];
       return '<p class="muted end">All done.' + (again ? " " + say(again, { weekday: "long" }) + (next > lastTime(one, again).kg ? " goes up to " : " stays at ") + next + " kg." : "") + "</p>";
     }
     return wide.matches ? "" : '<button class="main" data-do="open" data-key="' + first + '">' + (started ? "Carry on with " + things(first).name : "Start") + "</button>";
@@ -731,22 +711,22 @@ function drawLift() {
   $(".panel", lift).innerHTML = LIFTS[key] ? liftPanel(ex) : key === "row" ? rowPanel() : weighPanel();
 }
 function liftPanel(ex) {
-  const sets = setsOn(day, key), n = sets.length, over = n >= ex.sets, kg = weightsOn(day)[key], last = lastTime(key, day)?.sets ?? [], goal = aim(key, day, kg ?? 0), next = nextItem(key);
-  const top = (kg ? '<div class="load"><button data-do="kg" data-n="-1" aria-label="Lighter"' + (kg === NOTCHES[0] ? " disabled" : "") + ">−</button><b>" + kg + "<small>" + (ex.bells === 1 ? "kg" : "kg each") + '</small></b><button data-do="kg" data-n="1" aria-label="Heavier"' + (kg === NOTCHES.at(-1) ? " disabled" : "") + ">+</button></div>" +
-      '<p class="set">' + pinArt(kg) + pinText(kg) + "</p>" : "") +
+  const sets = setsOn(day, key), n = sets.length, over = n >= ex.sets, kg = edit === null ? weightsOn(day)[key] : sets[edit][0], last = lastTime(key, day)?.sets ?? [], goal = aim(key, day, kg), next = nextItem(key);
+  const top = '<div class="load"><button data-do="kg" data-n="-1" aria-label="Lighter"' + (kg === NOTCHES[0] ? " disabled" : "") + ">−</button><b>" + kg + "<small>" + (ex.bells === 1 ? "kg" : "kg each") + '</small></b><button data-do="kg" data-n="1" aria-label="Heavier"' + (kg === NOTCHES.at(-1) ? " disabled" : "") + ">+</button></div>" +
+      '<p class="set">' + pinArt(kg) + pinText(kg) + "</p>" +
     '<div class="sets">' + Array.from({ length: Math.max(ex.sets, n) }, (_, i) => i < n
       ? '<button data-do="edit" data-n="' + i + '" aria-pressed="' + (edit === i) + '" aria-label="Change set ' + (i + 1) + '">' + repsText(sets[i][1]) + "</button>"
       : "<span" + (i === n && edit === null ? ' class="next"' : "") + ">" + (last[i] ? repsText(last[i][1]) : "") + "</span>").join("") + "</div>";
   if (rest) return top + '<div class="act rest"><p class="time sign" data-left></p><div class="drain"><i></i></div><p>' + (note || (over ? "All " + ex.sets + " sets done." : "Then set " + (n + 1) + " of " + ex.sets + ".")) + '</p><div class="two"><button class="side" data-do="skip">Skip the rest</button><button class="side" data-do="more">30 s more</button></div></div>';
 
   const warm = !itemsOn(day).some(name => did(day, name)), effort = ex.fail && n === ex.sets - 1 ? "Last set: go until you can't do another." : "Stop 1 rep short.";
-  const ask = edit !== null ? "How many reps was set " + (edit + 1) + "?" : over ? "All " + ex.sets + " sets done."
+  const ask = edit !== null ? "<b>Change set " + (edit + 1) + ".</b> Tap its reps, or change the weight above." : over ? "All " + ex.sets + " sets done."
     : "<b>" + (warm ? "Warm up with 5 easy reps.</b> Then set 1: " : "Set " + (n + 1) + " of " + ex.sets + ".</b> ") +
-      (!n ? goal ? "aim for " + repsText(goal) + ". " : "as many clean reps as you can. " : last[n] ? "You got " + repsText(last[n][1]) + " last time. " : "") + (n || goal ? effort : "");
+      (!n ? goal ? "aim for " + repsText(goal) + ". " : "as many clean reps as you can. Too heavy? Press −. " : last[n] ? "You got " + repsText(last[n][1]) + " last time. " : "") + (n || goal ? effort : "");
   const beside = edit !== null ? "" : over ? next ? '<button class="side" data-do="move" data-key="' + next + '">Next: ' + things(next).name + "</button>" : "" : '<button class="side" data-do="rest">Rest ' + clock(ex.rest) + "</button>";
   const pad = '<div class="pad">' + [FEW, ...Array.from({ length: 19 }, (_, i) => i + 5), MANY].map(r => '<button data-do="reps" data-n="' + r + '"' + (repsText(r) === repsText(goal) && goal ? ' class="aim"' : "") + ">" + repsText(r) + "</button>").join("") + "</div>";
   return top + '<div class="act"><div class="ask"><p>' + ask + "</p>" + beside + "</div>" + (over && edit === null ? "" : pad) +
-    (edit === null ? "" : '<div class="two"><button class="side" data-do="drop">Delete this set</button><button class="side" data-do="edit" data-n="' + edit + '">Leave it</button></div>') + "</div>";
+    (edit === null ? "" : '<div class="two"><button class="side" data-do="drop">Delete this set</button><button class="side" data-do="edit" data-n="' + edit + '">Done</button></div>') + "</div>";
 }
 const rowPanel = () => '<label class="field"><input inputmode="decimal" autocomplete="off" placeholder="Distance" aria-label="Distance in km" value="' + (log[day]?.row?.km ?? "") + '"><span class="muted">km, if you like</span></label><button class="main" data-do="enter">Done</button>';
 function weighPanel() {
@@ -787,7 +767,7 @@ function progressPage() {
     const days = Object.keys(log).filter(d => setsOn(d, name).length).sort();
     if (!days.length) return "";
     const values = days.map(d => Math.max(...setsOn(d, name).map(set => strength(LIFTS[name], set)))), change = Math.round(100 * (values.at(-1) / values[0] - 1)), { kg } = lastTime(name, plus(now(), 1));
-    return "<li><span><b>" + LIFTS[name].name + '</b><span class="muted">' + (days.length < 2 ? "1 session" : change > 0 ? change + "% stronger" : change < 0 ? -change + "% weaker" : "Same strength") + '</span></span><svg viewBox="0 -3 84 36">' + line(values, 80, 30) + '</svg><span class="goal sign">' + (kg ? kg + "<small>kg</small>" : "") + "</span></li>";
+    return "<li><span><b>" + LIFTS[name].name + '</b><span class="muted">' + (days.length < 2 ? "1 session" : change > 0 ? change + "% stronger" : change < 0 ? -change + "% weaker" : "Same strength") + '</span></span><svg viewBox="0 -3 84 36">' + line(values, 80, 30) + '</svg><span class="goal sign">' + kg + "<small>kg</small></span></li>";
   }).join("");
   const heavy = Object.keys(log).some(d => Object.keys(LIFTS).some(name => setsOn(d, name).some(([kg]) => kg >= 20.4)));
   const days = Object.keys(log).filter(d => log[d].weigh).sort(), scales = days.map(d => log[d].weigh), low = Math.min(...scales), high = Math.max(...scales);
@@ -808,7 +788,7 @@ function planPage() {
     '<section><h2>The year</h2><div class="year" style="--at:' + at.toFixed(1) + '%">' + STAGES.map(s => '<span class="' + (s === current ? "on" : "") + '">' + s.name + "</span>").join("") + "<i></i><em" + (at < 6 ? ' class="early"' : at > 94 ? ' class="late"' : "") + ">Today</em></div>" +
     '<div class="facts">' + current.facts.map(([big, small]) => "<p><b>" + big + '</b><span class="muted">' + small + "</span></p>").join("") + "</div></section>" +
     "<section><h2>How to lift</h2>" + rules(RULES) + "</section>" +
-    '<section><h2>Sets a week</h2><div class="amounts">' + Object.entries(sets).sort((a, b) => b[1] - a[1]).map(([name, n]) => "<span>" + name + '</span><i style="--n:' + 100 * n / most + '%"></i><b>' + n + "</b>").join("") + "</div></section>" +
+    '<section><h2>Sets a week</h2><div class="amounts">' + Object.entries(sets).sort((a, b) => b[1] - a[1]).map(([name, n]) => "<span>" + name + '</span><i style="--n:' + 100 * n / most + '%"></i><b>' + n + "</b>").join("") + '</div><p class="muted">Rowing every day also trains your legs, abs and lower back.</p></section>' +
     "<section><h2>Food</h2>" + rules(FOOD) + "</section>" +
     '<section><h2>PowerBlock weights</h2><table class="blocks"><tr><th></th><th>Small weights<br>out</th><th>1 in</th><th>Both in</th></tr>' + PINS.map(([name, colour], i) => '<tr><td><i style="background:' + colour + '"></i>' + name + "</td>" + NOTCHES.slice(i * 3, i * 3 + 3).map(n => "<td>" + n + "</td>").join("") + "</tr>").join("") + "</table></section>";
 }
